@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análisis Financiero — ANDRITZ Hydro Ltda. 2024-2025</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f5;color:#252423;font-size:13px;line-height:1.4}
+
+/* ── INSTITUCIONAL ── */
+.inst-header{position:sticky;top:0;z-index:101;background:linear-gradient(135deg,#2d6a2f 0%,#1e5230 35%,#1b3a6b 70%,#1b2a4a 100%);border-bottom:2px solid rgba(0,180,216,0.4);padding:7px 20px;display:flex;align-items:center;gap:12px}
+.inst-header-text{display:flex;flex-direction:column;gap:3px;flex:1}
+.header-linea1{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.header-linea1::before{content:'';display:inline-block;width:14px;height:14px;border-radius:2px;background:linear-gradient(135deg,#4caf50,#00b4d8);flex-shrink:0}
+.header-linea2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-tag{font-size:11.5px;color:#fff;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:2px 9px;white-space:nowrap}
+.header-nombre{font-size:12px;color:rgba(255,255,255,.85);margin-top:1px}
+
+/* ── TOPBAR ── */
+.topbar{background:#1b2a4a;padding:0 18px;height:42px;display:flex;align-items:center;gap:16px;position:sticky;top:71px;z-index:100}
+.topbar-logo{color:#00b4d8;font-weight:800;font-size:14px;letter-spacing:.6px}
+.topbar-title{color:#c9d6e8;font-size:13px}
+.topbar-meta{color:#8fa8c8;font-size:12px;margin-left:auto}
+
+/* ── NAV ── */
+.nav{background:#fff;border-bottom:1.5px solid #e5e8ef;display:flex;gap:0;padding:0 14px;position:sticky;top:113px;z-index:99;overflow-x:auto}
+.nav-btn{padding:10px 16px;font-size:11.5px;font-weight:600;color:#666;border:none;background:transparent;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.nav-btn.active{color:#1b2a4a;border-bottom-color:#00b4d8}
+.nav-btn:hover:not(.active){color:#333;background:#f5f7fa}
+.nav-sep{width:1px;background:#e5e8ef;margin:8px 4px;flex-shrink:0}
+
+/* ── PAGES ── */
+.page{display:none;padding:16px 18px 28px}
+.page.active{display:block}
+
+/* ── KPI ROW — academia best practice: máx 6, una sola fila, icono de tendencia ── */
+.kpi-row{display:grid;gap:10px;margin-bottom:14px}
+.kpi-row.cols4{grid-template-columns:repeat(4,1fr)}
+.kpi-row.cols3{grid-template-columns:repeat(3,1fr)}
+.kpi-row.cols6{grid-template-columns:repeat(6,1fr)}
+.kpi{background:#fff;border-radius:8px;padding:13px 15px;border:1px solid #e5e8ef;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,#00b4d8)}
+.kpi-lbl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.kpi-val{font-size:24px;font-weight:800;color:#1b2a4a;line-height:1;margin-bottom:4px}
+.kpi-val.sm{font-size:19px}
+.kpi-meta{display:flex;align-items:center;gap:7px}
+.kpi-prev{font-size:11px;color:#aaa}
+.chip{font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px}
+.chip.up{background:#e6fff5;color:#16a34a}
+.chip.dn{background:#fff1f0;color:#dc2626}
+.chip.neu{background:#f0f4ff;color:#4b5fa6}
+
+/* ── LAYOUT ── */
+.grid{display:grid;gap:12px;margin-bottom:12px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g7030{grid-template-columns:7fr 3fr}
+.g6040{grid-template-columns:6fr 4fr}
+.g4060{grid-template-columns:4fr 6fr}
+.full{margin-bottom:12px}
+
+/* ── PANEL ── */
+.panel{background:#fff;border-radius:8px;border:1px solid #e5e8ef;padding:14px 16px}
+.panel-hd{margin-bottom:10px}
+.panel-title{font-size:11.5px;font-weight:800;color:#1b2a4a;text-transform:uppercase;letter-spacing:.45px}
+.panel-sub{font-size:10.5px;color:#aaa;margin-top:2px}
+.chart-wrap{position:relative;width:100%}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 2px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#666}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* ── TABLES ── */
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{background:#1b2a4a;color:#fff;font-weight:700;padding:8px 10px;text-align:right;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;border-right:1px solid rgba(255,255,255,.1)}
+table.t th:first-child{text-align:left;border-radius:4px 0 0 0}
+table.t th:last-child{border-radius:0 4px 0 0;border-right:none}
+table.t td{padding:7px 10px;border-bottom:1px solid #f0f2f5;text-align:right;color:#333;vertical-align:top}
+table.t td:first-child{text-align:left;font-weight:600;color:#1b2a4a}
+table.t tr:hover td{background:#f8fafd}
+table.t .pos{color:#16a34a;font-weight:700}
+table.t .neg{color:#dc2626;font-weight:700}
+table.t .sub{color:#555;font-weight:400;font-size:11.5px;line-height:1.5;text-align:left}
+table.t tr.hdr td{background:#f0f4ff;font-weight:800;color:#1b2a4a;font-size:12.5px}
+table.t tr.sub-hdr td{background:#f8fafd;font-weight:700;color:#444}
+
+/* ── INDICADORES ── */
+.ind-kpis{display:grid;gap:8px;margin-bottom:12px}
+.ind-kpis.k5{grid-template-columns:repeat(5,1fr)}
+.ind-kpis.k4{grid-template-columns:repeat(4,1fr)}
+.ind-kpi{background:#fff;border-radius:7px;border:1px solid #e5e8ef;padding:11px 13px;position:relative;overflow:hidden}
+.ind-kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,#00b4d8)}
+.ik-lbl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.ik-val{font-size:20px;font-weight:800;color:#1b2a4a;line-height:1}
+.ik-prev{font-size:10.5px;color:#aaa;margin-top:2px}
+.ik-delta{font-size:10.5px;font-weight:700;margin-top:2px}
+.ik-delta.up{color:#16a34a}
+.ik-delta.dn{color:#dc2626}
+.ik-delta.neu{color:#888}
+.ik-formula{font-size:9.5px;color:#bbb;font-style:italic;margin-top:1px;display:block}
+
+.ind-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.ind-table thead tr{background:#1b2a4a}
+.ind-table th{color:#fff;font-weight:700;padding:8px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.3px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.ind-table th:first-child{text-align:left}
+.ind-table th:last-child{border-right:none}
+.ind-table td{padding:7px 10px;border-bottom:1px solid #eef0f5;vertical-align:middle;color:#333}
+.ind-table td:first-child{font-weight:700;color:#1b2a4a}
+.ind-table td.cn{text-align:center;font-weight:700;font-size:12.5px}
+.ind-table td.ci{font-size:11px;color:#555;line-height:1.5}
+.ind-table tbody tr:nth-child(even){background:#f9fbfd}
+.ind-table tbody tr:hover td{background:#eef4fc}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge.ok{background:#dcfce7;color:#15803d}
+.badge.warn{background:#fef9c3;color:#92400e}
+.badge.alert{background:#fee2e2;color:#b91c1c}
+.badge.info{background:#dbeafe;color:#1d4ed8}
+.ind-formula{font-size:9.5px;color:#bbb;font-style:italic;display:block;margin-top:1px}
+
+/* ── HBAR — horizontal proportional bars ── */
+.hbars{display:flex;flex-direction:column;gap:7px;padding:2px 0}
+.hb-row{display:flex;align-items:center;gap:8px}
+.hb-lbl{font-size:11px;color:#555;width:130px;flex-shrink:0;text-align:right;font-weight:500}
+.hb-track{flex:1;height:22px;background:#f0f2f5;border-radius:3px;overflow:hidden;position:relative}
+.hb-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 7px;font-size:10px;font-weight:700;color:#fff;min-width:2px;position:relative}
+.hb-pct{position:absolute;right:6px;font-size:10px;font-weight:700;color:rgba(255,255,255,.9)}
+.hb-val{width:60px;font-size:11px;font-weight:700;color:#1b2a4a;flex-shrink:0;text-align:right}
+.hb-note{font-size:10.5px;color:#888;margin-top:6px;padding-top:6px;border-top:1px solid #f0f2f5;line-height:1.5}
+
+/* ── BULLET CHART (sparkline comparativo) ── */
+.bullet-wrap{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.bullet-row{display:flex;align-items:center;gap:8px}
+.bullet-lbl{width:130px;font-size:11px;color:#444;flex-shrink:0}
+.bullet-track{flex:1;height:20px;background:#eef0f5;border-radius:3px;overflow:hidden;position:relative}
+.bullet-bg{position:absolute;top:4px;bottom:4px;border-radius:2px;background:#c9d4e8;opacity:.7}
+.bullet-fg{position:absolute;top:0;bottom:0;border-radius:3px}
+.bullet-val{width:65px;font-size:11px;font-weight:700;text-align:right;flex-shrink:0}
+
+/* ── DIAGNÓSTICO ── */
+.scorecard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.sc{border-radius:8px;padding:12px 14px;border:2px solid;text-align:center}
+.sc.ok{background:#f0fdf4;border-color:#86efac}
+.sc.warn{background:#fffbeb;border-color:#fcd34d}
+.sc.alert{background:#fef2f2;border-color:#fca5a5}
+.sc.info{background:#eff6ff;border-color:#93c5fd}
+.sc-dim{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:3px}
+.sc-val{font-size:19px;font-weight:800;color:#1b2a4a;line-height:1;margin-bottom:3px}
+.sc-sig{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;display:inline-block}
+.sc.ok .sc-sig{background:#dcfce7;color:#15803d}
+.sc.warn .sc-sig{background:#fef9c3;color:#92400e}
+.sc.alert .sc-sig{background:#fee2e2;color:#b91c1c}
+.sc.info .sc-sig{background:#dbeafe;color:#1d4ed8}
+
+.narrative{background:linear-gradient(135deg,#f8fafd,#eef4fb);border-left:4px solid #00b4d8;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:12px}
+.narrative h4{font-size:11.5px;font-weight:800;color:#1b2a4a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.narrative p{font-size:12.5px;color:#2c3e50;line-height:1.7;margin-bottom:7px}
+.narrative p:last-child{margin-bottom:0}
+.narrative strong{color:#1b2a4a}
+
+.foda{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.foda-card{border-radius:8px;padding:13px 15px;border:1px solid}
+.foda-card.f{background:#f0fdf4;border-color:#bbf7d0}
+.foda-card.o{background:#fff7ed;border-color:#fed7aa}
+.foda-card.d{background:#eff6ff;border-color:#bfdbfe}
+.foda-card.a{background:#fef2f2;border-color:#fecaca}
+.foda-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.foda-ttl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.foda-ttl.g{color:#15803d}.foda-ttl.o{color:#c2410c}.foda-ttl.b{color:#1d4ed8}.foda-ttl.r{color:#b91c1c}
+.foda-chip{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:7px}
+.foda-card.f .foda-chip{background:#dcfce7;color:#15803d}
+.foda-card.o .foda-chip{background:#ffedd5;color:#c2410c}
+.foda-card.d .foda-chip{background:#dbeafe;color:#1d4ed8}
+.foda-card.a .foda-chip{background:#fee2e2;color:#b91c1c}
+.foda-item{font-size:11.5px;color:#444;padding:3px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.foda-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+.prosp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.prosp-card{background:#fff;border-radius:8px;border:1px solid #e5e8ef;padding:13px 14px;border-top:3px solid}
+.prosp-card.sh{border-top-color:#00b4d8}
+.prosp-card.md{border-top-color:#f59e0b}
+.prosp-card.lg{border-top-color:#8b5cf6}
+.prosp-hz{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:4px}
+.prosp-ttl{font-size:12px;font-weight:800;color:#1b2a4a;margin-bottom:7px}
+.prosp-item{font-size:11.5px;color:#555;padding:2.5px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.prosp-arr{color:#00b4d8;font-weight:800;flex-shrink:0;font-size:13px}
+
+.recom-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recom{background:#fff;border-radius:8px;border:1px solid #e5e8ef;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.recom-n{font-size:30px;font-weight:800;color:#e8edf5;flex-shrink:0;line-height:1;width:38px}
+.recom-ttl{font-size:13px;font-weight:700;color:#1b2a4a;margin-bottom:4px}
+.recom-txt{font-size:11.5px;color:#666;line-height:1.55}
+.recom-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin-top:6px;text-transform:uppercase;letter-spacing:.3px}
+.rb-red{background:#fef2f2;color:#b91c1c}
+.rb-amber{background:#fffbeb;color:#92400e}
+.rb-green{background:#f0fdf4;color:#15803d}
+
+/* ── RISK MATRIX VISUAL ── */
+.risk-matrix{display:grid;grid-template-columns:auto 1fr 1fr 1fr;grid-template-rows:auto 1fr 1fr 1fr;gap:2px;margin-bottom:12px;font-size:11px}
+.rm-corner{background:transparent}
+.rm-col-hd,.rm-row-hd{background:#f5f7fa;font-weight:700;color:#666;padding:6px 10px;text-align:center;border-radius:4px;font-size:10px;text-transform:uppercase;letter-spacing:.3px}
+.rm-row-hd{text-align:right}
+.rm-cell{border-radius:5px;padding:8px 9px;min-height:60px;display:flex;flex-direction:column;gap:3px}
+.rm-cell.low{background:#f0fdf4;border:1px solid #bbf7d0}
+.rm-cell.med{background:#fffbeb;border:1px solid #fcd34d}
+.rm-cell.hi{background:#fff7ed;border:1px solid #fed7aa}
+.rm-cell.crit{background:#fef2f2;border:1px solid #fca5a5}
+.rm-item{font-size:10.5px;color:#444;line-height:1.3}
+
+/* ── SECTION DIVIDER ── */
+.sec-div{font-size:11px;font-weight:800;color:#1b2a4a;text-transform:uppercase;letter-spacing:.6px;padding:10px 0 8px;border-bottom:2px solid #e5e8ef;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-div::before{content:'';display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--c,#00b4d8);flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- ══ BARRA INSTITUCIONAL ══ -->
+<div class="inst-header">
+  <div class="inst-header-text">
+    <div class="header-linea1">Universidad de Manizales &nbsp;|&nbsp; Facultad de Ciencias Contables, Económicas y Administrativas</div>
+    <div class="header-linea2">
+      <span class="header-tag">Contabilidad Financiera</span>
+      <span class="header-tag">Análisis Financiero</span>
+      <span class="header-tag">Docente: Jhon Fredy Gómez Galeano</span>
+    </div>
+    <div class="header-nombre">Elaborado por: Jair Augusto Ramírez Mejía</div>
+  </div>
+</div>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <div class="topbar-logo">ANDRITZ HYDRO LTDA.</div>
+  <div class="topbar-title">Análisis Financiero Comparativo 2024–2025</div>
+  <div class="topbar-meta">NIT 830.092.234-1 &nbsp;·&nbsp; Cifras en millones COP &nbsp;·&nbsp; NIIF Plenas</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPage('resumen')">Resumen Ejecutivo</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showPage('activo')">Activo</button>
+  <button class="nav-btn" onclick="showPage('pasivo')">Pasivo &amp; Patrimonio</button>
+  <button class="nav-btn" onclick="showPage('resultados')">Resultados</button>
+  <button class="nav-btn" onclick="showPage('flujos')">Flujos de Efectivo</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showPage('endeudamiento')">Endeudamiento</button>
+  <button class="nav-btn" onclick="showPage('liquidez')">Liquidez</button>
+  <button class="nav-btn" onclick="showPage('rentabilidad')">Rentabilidad</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="showPage('diagnostico')">Diagnóstico</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — RESUMEN EJECUTIVO
+     Best practice: 6 KPIs máximos una sola fila, 
+     luego narrativa visual progresiva de mayor a menor detalle
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-resumen">
+
+  <!-- 6 KPIs de alto impacto: P&L + Balance fusionados -->
+  <div class="kpi-row cols6" style="margin-bottom:12px">
+    <div class="kpi" style="--c:#00b4d8">
+      <div class="kpi-lbl">Ingresos Operacionales</div>
+      <div class="kpi-val">$39.206M</div>
+      <div class="kpi-meta"><span class="chip up">▲ 33,9%</span><span class="kpi-prev">2024: $29.278M</span></div>
+    </div>
+    <div class="kpi" style="--c:#21c97a">
+      <div class="kpi-lbl">Margen Bruto</div>
+      <div class="kpi-val">34,2%</div>
+      <div class="kpi-meta"><span class="chip up">▲ +3,4 pp</span><span class="kpi-prev">2024: 30,8%</span></div>
+    </div>
+    <div class="kpi" style="--c:#f59e0b">
+      <div class="kpi-lbl">Resultado Neto</div>
+      <div class="kpi-val">$312M</div>
+      <div class="kpi-meta"><span class="chip up">▲ 55,2%</span><span class="kpi-prev">2024: $201M</span></div>
+    </div>
+    <div class="kpi" style="--c:#8b5cf6">
+      <div class="kpi-lbl">Total Activos</div>
+      <div class="kpi-val">$31.421M</div>
+      <div class="kpi-meta"><span class="chip up">▲ 13,1%</span><span class="kpi-prev">2024: $27.776M</span></div>
+    </div>
+    <div class="kpi" style="--c:#ef4444">
+      <div class="kpi-lbl">Endeudamiento Total</div>
+      <div class="kpi-val">79,4%</div>
+      <div class="kpi-meta"><span class="chip dn">▲ +1,6 pp</span><span class="kpi-prev">2024: 77,8%</span></div>
+    </div>
+    <div class="kpi" style="--c:#3b82f6">
+      <div class="kpi-lbl">Caja Libre (FCF)</div>
+      <div class="kpi-val">$1.158M</div>
+      <div class="kpi-meta"><span class="chip dn">▼ -52,8%</span><span class="kpi-prev">2024: $2.454M</span></div>
+    </div>
+  </div>
+
+  <!-- Narrativa ejecutiva: lo más importante primero (pirámide invertida) -->
+  <div class="narrative" style="margin-bottom:12px">
+    <h4>📋 Narrativa del Período — ANDRITZ Hydro Ltda. 2025</h4>
+    <p>El ejercicio 2025 registra el <strong>mayor crecimiento de ingresos de la compañía en su historia reciente (+33,9%)</strong>, sustentado en la expansión de Servicios de Centrales Hidroeléctricas (+64%) y Repuestos CH/POC (+52,5%). Esta recomposición del portafolio hacia servicios de mayor margen elevó el margen bruto 3,4 puntos porcentuales hasta 34,2%, el mejor nivel registrado. Sin embargo, <strong>el margen operativo se comprimió 0,44 pp hasta 2,36%</strong> porque los gastos operativos crecieron al 77,6% — casi el doble de la velocidad de los ingresos — evidenciando una brecha de control de costos que constituye el principal reto estratégico. La utilidad neta de $312M (+55,2%) incorpora un efecto fiscal no recurrente positivo por la Sucursal Perú. La posición de caja ($9.313M) es la más alta registrada.</p>
+  </div>
+
+  <!-- Gráficas principales -->
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Cascada de Resultados 2025</div>
+        <div class="panel-sub">Del ingreso al resultado neto — MCOP</div>
+      </div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>Subtotal</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#21c97a"></span>Aporte positivo</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#ef4444"></span>Deducción</span>
+      </div>
+      <div class="chart-wrap" style="height:270px"><canvas id="waterfallChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Ingresos por Segmento — 2024 vs 2025</div>
+        <div class="panel-sub">MCOP — barras agrupadas permiten comparación directa</div>
+      </div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span>
+      </div>
+      <div class="chart-wrap" style="height:270px"><canvas id="ingresosChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Evolución de Márgenes</div>
+        <div class="panel-sub">% sobre ingresos — barras agrupadas 2024 vs 2025</div>
+      </div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#21c97a"></span>2025</span>
+      </div>
+      <div class="chart-wrap" style="height:190px"><canvas id="margenesChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Estructura de Financiamiento 2024 → 2025</div>
+        <div class="panel-sub">% del activo total financiado por cada fuente</div>
+      </div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#1b2a4a"></span>Pas. Cte. 2025</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#ef4444"></span>Pas. LP 2025</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#21c97a"></span>Patrim. 2025</span>
+      </div>
+      <div class="chart-wrap" style="height:190px"><canvas id="balanceChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — ACTIVO
+═══════════════════════════════════════════ -->
+<div class="page" id="page-activo">
+  <div class="kpi-row cols4">
+    <div class="kpi" style="--c:#00b4d8"><div class="kpi-lbl">Activos Corrientes</div><div class="kpi-val">$27.372M</div><div class="kpi-meta"><span class="chip up">▲ 8,2%</span><span class="kpi-prev">2024: $25.291M</span></div></div>
+    <div class="kpi" style="--c:#21c97a"><div class="kpi-lbl">Efectivo y Equivalentes</div><div class="kpi-val">$9.313M</div><div class="kpi-meta"><span class="chip up">▲ 13,9%</span><span class="kpi-prev">2024: $8.173M</span></div></div>
+    <div class="kpi" style="--c:#f59e0b"><div class="kpi-lbl">Inventarios</div><div class="kpi-val">$4.152M</div><div class="kpi-meta"><span class="chip dn">▲ 61,7%</span><span class="kpi-prev">2024: $2.567M</span></div></div>
+    <div class="kpi" style="--c:#8b5cf6"><div class="kpi-lbl">Activo No Corriente</div><div class="kpi-val">$4.049M</div><div class="kpi-meta"><span class="chip up">▲ 62,9%</span><span class="kpi-prev">2024: $2.485M</span></div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Activos Corrientes — Comparativo MCOP</div>
+        <div class="panel-sub">Barras agrupadas: facilita comparación por rubro entre años</div>
+      </div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span></div>
+      <div class="chart-wrap" style="height:240px"><canvas id="activoCorrChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">Activos No Corrientes 2025</div>
+        <div class="panel-sub">Composición por rubro — barras horizontales proporcionales</div>
+      </div>
+      <div class="hbars" style="margin-top:16px">
+        <div class="hb-row"><div class="hb-lbl">Imp. Diferido Activo</div><div class="hb-track"><div class="hb-fill" style="width:69.8%;background:#8b5cf6">69,8%</div></div><div class="hb-val">$2.828M</div></div>
+        <div class="hb-row"><div class="hb-lbl">PPE Neta</div><div class="hb-track"><div class="hb-fill" style="width:29.2%;background:#1b2a4a">29,2%</div></div><div class="hb-val">$1.184M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Intangibles</div><div class="hb-track"><div class="hb-fill" style="width:0.9%;background:#f59e0b"> </div></div><div class="hb-val">$37M</div></div>
+      </div>
+      <div class="hb-note">Activo diferido Suc. Perú domina el ANC (69,8%) — componente temporal sujeto a reversión al cierre de la sucursal en 2026-2027. PPE crece +38% por nuevas adquisiciones y NIIF 16.</div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Detalle Activos — Variación y Análisis</div><div class="panel-sub">MCOP · Formato estado de posición financiera NIIF</div></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Rubro</th><th>2024</th><th>2025</th><th>Δ Absoluta</th><th>Δ %</th><th style="min-width:220px;text-align:left">Interpretación clave</th></tr></thead>
+      <tbody>
+        <tr class="hdr"><td colspan="6">ACTIVO CORRIENTE</td></tr>
+        <tr><td>&nbsp;&nbsp;Efectivo y equivalentes</td><td>8.173</td><td>9.313</td><td class="pos">+1.140</td><td class="pos">+13,9%</td><td class="sub">Mayor saldo en cuentas bancarias Colombia, Perú y Panamá. Posición de caja más alta registrada; cubre 4,8 meses de gastos operativos.</td></tr>
+        <tr><td>&nbsp;&nbsp;Cuentas por cobrar clientes</td><td>10.826</td><td>10.986</td><td class="pos">+160</td><td class="pos">+1,5%</td><td class="sub">Rotación estable ~60 días pese al crecimiento de ingresos +33,9%. Gestión de cobranza eficiente; sin deterioro significativo de cartera.</td></tr>
+        <tr><td>&nbsp;&nbsp;Inventarios</td><td>2.567</td><td>4.152</td><td class="pos">+1.585</td><td class="pos">+61,7%</td><td class="sub">WIP Colombia y materiales en Perú crecen por proyectos activos. El aumento exige vigilancia del ciclo de inventarios (presiona prueba ácida).</td></tr>
+        <tr><td>&nbsp;&nbsp;Impuestos corrientes neto</td><td>3.646</td><td>2.658</td><td class="neg">-988</td><td class="neg">-27,1%</td><td class="sub">Mayor compensación de retenciones y saldos a favor vs 2024. Gestión tributaria activa reduce el activo de impuestos corrientes.</td></tr>
+        <tr><td>&nbsp;&nbsp;Otros activos corrientes</td><td>78</td><td>263</td><td class="pos">+185</td><td class="pos">+238%</td><td class="sub">Anticipos a proveedores para proyectos en ejecución. Monto absoluto pequeño; crecimiento refleja mayor actividad contractual.</td></tr>
+        <tr class="sub-hdr"><td>TOTAL ACTIVO CORRIENTE</td><td>25.291</td><td>27.372</td><td class="pos">+2.082</td><td class="pos">+8,2%</td><td class="sub">Representa el 87,1% del activo total — intensidad de capital de trabajo propia del modelo de negocio por proyectos.</td></tr>
+        <tr class="hdr"><td colspan="6">ACTIVO NO CORRIENTE</td></tr>
+        <tr><td>&nbsp;&nbsp;PPE neta (incl. NIIF 16)</td><td>858</td><td>1.184</td><td class="pos">+326</td><td class="pos">+38,0%</td><td class="sub">Inversión en maquinaria de taller + derechos de uso de arrendamientos NIIF 16. Empresa no intensiva en activos fijos — PPE es solo 3,8% del activo total.</td></tr>
+        <tr><td>&nbsp;&nbsp;Intangibles (software)</td><td>45</td><td>37</td><td class="neg">-8</td><td class="neg">-17,8%</td><td class="sub">Amortización de licencias sin nuevas adquisiciones significativas. Plataformas actuales cubren necesidades operativas.</td></tr>
+        <tr><td>&nbsp;&nbsp;Impuesto diferido activo</td><td>1.467</td><td>2.828</td><td class="pos">+1.361</td><td class="pos">+92,8%</td><td class="sub">Pérdida fiscal de Suc. Perú genera diferencia temporaria deducible. Componente no recurrente que se revertirá al cierre 2026-2027 — riesgo de deterioro.</td></tr>
+        <tr class="sub-hdr"><td>TOTAL ACTIVO NO CORRIENTE</td><td>2.485</td><td>4.049</td><td class="pos">+1.564</td><td class="pos">+62,9%</td><td class="sub">Crece 62,9% pero desde base baja. El impuesto diferido Perú (+$1.361M) explica el 87% del incremento.</td></tr>
+        <tr class="hdr"><td>TOTAL ACTIVOS</td><td>27.776</td><td>31.421</td><td class="pos">+3.645</td><td class="pos">+13,1%</td><td class="sub">Crecimiento sólido impulsado por mayor actividad operativa (caja, inventarios) y reconocimiento del diferido Perú.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 3 — PASIVO & PATRIMONIO
+═══════════════════════════════════════════ -->
+<div class="page" id="page-pasivo">
+  <div class="kpi-row cols4">
+    <div class="kpi" style="--c:#ef4444"><div class="kpi-lbl">Total Pasivos</div><div class="kpi-val">$24.938M</div><div class="kpi-meta"><span class="chip dn">▲ 15,4%</span><span class="kpi-prev">2024: $21.605M</span></div></div>
+    <div class="kpi" style="--c:#f59e0b"><div class="kpi-lbl">Acreedores Comerciales</div><div class="kpi-val">$7.957M</div><div class="kpi-meta"><span class="chip dn">▲ 125,2%</span><span class="kpi-prev">2024: $3.534M</span></div></div>
+    <div class="kpi" style="--c:#21c97a"><div class="kpi-lbl">Patrimonio Total</div><div class="kpi-val">$6.483M</div><div class="kpi-meta"><span class="chip up">▲ 5,1%</span><span class="kpi-prev">2024: $6.171M</span></div></div>
+    <div class="kpi" style="--c:#8b5cf6"><div class="kpi-lbl">Deuda Financiera LP</div><div class="kpi-val">$289M</div><div class="kpi-meta"><span class="chip neu">Solo NIIF 16</span><span class="kpi-prev">Sin créditos bancarios</span></div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Composición Pasivo Corriente — MCOP</div><div class="panel-sub">Barras agrupadas: 2024 vs 2025 por rubro</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#ef4444"></span>2025</span></div>
+      <div class="chart-wrap" style="height:240px"><canvas id="pasivoCorrChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Evolución del Patrimonio 2024 → 2025</div><div class="panel-sub">Barras apiladas por componente — MCOP</div></div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-dot" style="background:#1b2a4a"></span>Capital</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#3b82f6"></span>Reservas</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#21c97a"></span>Res. Acum.</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#f59e0b"></span>Res. Ejercicio</span>
+      </div>
+      <div class="chart-wrap" style="height:240px"><canvas id="patrimonioChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Detalle Pasivos y Patrimonio</div><div class="panel-sub">MCOP · Los pasivos se presentan de mayor a menor exigibilidad (práctica NIIF)</div></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Rubro</th><th>2024</th><th>2025</th><th>Δ Absoluta</th><th>Δ %</th><th style="min-width:220px;text-align:left">Interpretación clave</th></tr></thead>
+      <tbody>
+        <tr class="hdr"><td colspan="6">PASIVO CORRIENTE — mayor exigibilidad</td></tr>
+        <tr><td>&nbsp;&nbsp;Acreedores comerciales</td><td>3.534</td><td>7.957</td><td class="neg">+4.423</td><td class="neg">+125,2%</td><td class="sub">Compras a partes relacionadas IC (Italia, Austria, Suiza) para proyectos en ejecución. Incremento temporal alineado con el crecimiento de ingresos; riesgo de concentración en grupo ANDRITZ AG.</td></tr>
+        <tr><td>&nbsp;&nbsp;Provisiones de garantía CP</td><td>13.612</td><td>12.995</td><td class="pos">-617</td><td class="pos">-4,5%</td><td class="sub">Reversión parcial de garantías contractuales en Colombia. Suc. Perú mantiene provisión elevada. Esta partida (52,1% del pasivo total) es la clave para entender el endeudamiento aparentemente alto.</td></tr>
+        <tr><td>&nbsp;&nbsp;Beneficios empleados CP</td><td>821</td><td>670</td><td class="pos">-151</td><td class="pos">-18,4%</td><td class="sub">Reducción de prima/bonificación por menor rotación de personal. Señal positiva de estabilidad de plantilla.</td></tr>
+        <tr><td>&nbsp;&nbsp;Impuesto corriente por pagar</td><td>1.022</td><td>541</td><td class="pos">-481</td><td class="pos">-47,1%</td><td class="sub">Mayor anticipo de impuesto pagado en 2024 reduce el saldo corriente 2025. Gestión tributaria activa.</td></tr>
+        <tr class="sub-hdr"><td>TOTAL PASIVO CORRIENTE</td><td>20.039</td><td>23.158</td><td class="neg">+3.119</td><td class="neg">+15,6%</td><td class="sub">El 92,9% vence en el corto plazo, principalmente por provisiones de garantía. Naturaleza operativa, no financiera.</td></tr>
+        <tr class="hdr"><td colspan="6">PASIVO NO CORRIENTE — menor exigibilidad</td></tr>
+        <tr><td>&nbsp;&nbsp;Arrendamientos NIIF 16 LP</td><td>271</td><td>289</td><td class="neg">+18</td><td class="neg">+6,6%</td><td class="sub">Nuevos contratos de arrendamiento de oficinas reconocidos bajo NIIF 16. Única deuda financiera formal — monto inmaterial.</td></tr>
+        <tr><td>&nbsp;&nbsp;Provisiones de garantía LP</td><td>1.294</td><td>1.141</td><td class="pos">-153</td><td class="pos">-11,8%</td><td class="sub">Reversión gradual de garantías de largo plazo. Tendencia positiva consistente con maduración de contratos.</td></tr>
+        <tr><td>&nbsp;&nbsp;Beneficios empleados LP</td><td>0</td><td>350</td><td class="neg">+350</td><td class="neg">Nuevo</td><td class="sub">Reconocimiento de plan de sucesión para personal clave. Primer año de aplicación; componente estructural desde 2025.</td></tr>
+        <tr class="sub-hdr"><td>TOTAL PASIVO NO CORRIENTE</td><td>1.565</td><td>1.780</td><td class="neg">+215</td><td class="neg">+13,7%</td><td class="sub">Solo el 7,1% del pasivo total. Confirma ausencia de deuda bancaria LP — fortaleza estructural importante.</td></tr>
+        <tr class="hdr"><td>TOTAL PASIVOS</td><td>21.605</td><td>24.938</td><td class="neg">+3.333</td><td class="neg">+15,4%</td><td class="sub">El 56,7% son provisiones de garantía contractual — naturaleza distinta a deuda financiera tradicional.</td></tr>
+        <tr class="hdr"><td colspan="6">PATRIMONIO</td></tr>
+        <tr><td>&nbsp;&nbsp;Capital social</td><td>696</td><td>696</td><td>0</td><td>0%</td><td class="sub">Sin variación. ANDRITZ AG mantiene el 100% del capital.</td></tr>
+        <tr><td>&nbsp;&nbsp;Reservas legales y estatutarias</td><td>1.223</td><td>1.223</td><td>0</td><td>0%</td><td class="sub">Sin nueva apropiación. Reservas consolidadas de períodos anteriores.</td></tr>
+        <tr><td>&nbsp;&nbsp;Resultados acumulados</td><td>4.008</td><td>4.252</td><td class="pos">+244</td><td class="pos">+6,1%</td><td class="sub">Resultado 2024 ($201M) transferido a acumulados, menos apropiaciones. Sin distribución de dividendos.</td></tr>
+        <tr><td>&nbsp;&nbsp;Resultado del ejercicio</td><td>201</td><td>312</td><td class="pos">+111</td><td class="pos">+55,2%</td><td class="sub">Mejor resultado neto en los últimos períodos. Sin dividendos distribuidos — fortalece el patrimonio neto.</td></tr>
+        <tr class="sub-hdr"><td>TOTAL PATRIMONIO</td><td>6.171</td><td>6.483</td><td class="pos">+312</td><td class="pos">+5,1%</td><td class="sub">Crece exclusivamente por retención de utilidades. Política sin dividendos fortalece estructura a largo plazo.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 4 — RESULTADOS
+     Best practice: cascada de márgenes + tabla con análisis
+═══════════════════════════════════════════ -->
+<div class="page" id="page-resultados">
+  <div class="kpi-row cols4">
+    <div class="kpi" style="--c:#21c97a"><div class="kpi-lbl">Margen Bruto</div><div class="kpi-val">34,2%</div><div class="kpi-meta"><span class="chip up">▲ +3,4 pp</span><span class="kpi-prev">2024: 30,8%</span></div></div>
+    <div class="kpi" style="--c:#f59e0b"><div class="kpi-lbl">Margen Operativo (UAII)</div><div class="kpi-val">2,36%</div><div class="kpi-meta"><span class="chip dn">▼ -0,44 pp</span><span class="kpi-prev">2024: 2,80%</span></div></div>
+    <div class="kpi" style="--c:#00b4d8"><div class="kpi-lbl">Margen Neto</div><div class="kpi-val">0,80%</div><div class="kpi-meta"><span class="chip up">▲ +0,11 pp</span><span class="kpi-prev">2024: 0,69%</span></div></div>
+    <div class="kpi" style="--c:#8b5cf6"><div class="kpi-lbl">EBITDA</div><div class="kpi-val">$1.591M</div><div class="kpi-meta"><span class="chip up">▲ 20,8%</span><span class="kpi-prev">Margen: 4,06%</span></div></div>
+  </div>
+
+  <div class="grid g6040">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Ingresos por Segmento — Comparativo MCOP</div><div class="panel-sub">Barras agrupadas permiten leer evolución y participación simultáneamente</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span></div>
+      <div class="chart-wrap" style="height:230px"><canvas id="segmentosChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Mix de Ingresos 2025</div><div class="panel-sub">Participación % — barras horizontales proporcionales ($39.206M = 100%)</div></div>
+      <div class="hbars" style="margin-top:10px">
+        <div class="hb-row"><div class="hb-lbl">Servicios CH</div><div class="hb-track"><div class="hb-fill" style="width:48.6%;background:#00b4d8">48,6%</div></div><div class="hb-val">$19.058M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Repuestos CH/POC</div><div class="hb-track"><div class="hb-fill" style="width:35.0%;background:#1b2a4a">35,0%</div></div><div class="hb-val">$13.740M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Maquinaria PTAR</div><div class="hb-track"><div class="hb-fill" style="width:15.2%;background:#f59e0b">15,2%</div></div><div class="hb-val">$5.945M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Comisiones Sep.</div><div class="hb-track"><div class="hb-fill" style="width:1.2%;background:#21c97a"> </div></div><div class="hb-val">$464M</div></div>
+      </div>
+      <div class="hb-note">▲ Servicios CH domina el mix (48,6% vs 39,7% en 2024), desplazando a PTAR (15,2% vs 27,8%). Esta recomposición es el driver estructural de expansión del margen bruto. Riesgo: PTAR en declive podría afectar futuros contratos de servicio.</div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Cuenta de Resultados Detallada — Análisis Vertical y Horizontal</div><div class="panel-sub">MCOP · El análisis vertical se expresa como % de ingresos operacionales del mismo período</div></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Rubro</th><th>2024</th><th>2025</th><th>Δ $</th><th>Δ %</th><th>% Ing. 2024</th><th>% Ing. 2025</th><th style="min-width:230px;text-align:left">Interpretación clave</th></tr></thead>
+      <tbody>
+        <tr class="hdr"><td>Ingresos operacionales</td><td>29.278</td><td>39.206</td><td class="pos">+9.928</td><td class="pos">+33,9%</td><td>100%</td><td>100%</td><td class="sub">Crecimiento excepcional. Servicios CH (+64%) y Repuestos (+52,5%) lideran. PTAR contrae (-27,1%). Mejor período de ingresos en la historia reciente.</td></tr>
+        <tr><td>&nbsp;&nbsp;Servicios CH</td><td>11.617</td><td>19.058</td><td class="pos">+7.441</td><td class="pos">+64,0%</td><td>39,7%</td><td>48,6%</td><td class="sub">Segmento ancla. Mayor participación mejora el mix de margen porque los servicios tienen menores costos directos que equipos. Alta recurrencia por contratos O&M.</td></tr>
+        <tr><td>&nbsp;&nbsp;Repuestos CH / POC</td><td>9.008</td><td>13.740</td><td class="pos">+4.732</td><td class="pos">+52,5%</td><td>30,8%</td><td>35,0%</td><td class="sub">Crecimiento robusto alineado con ciclo de mantenimiento de centrales en Colombia y Perú. Segmento de alta recurrencia y margen predecible.</td></tr>
+        <tr><td>&nbsp;&nbsp;Maquinaria PTAR</td><td>8.154</td><td>5.945</td><td class="neg">-2.209</td><td class="neg">-27,1%</td><td>27,8%</td><td>15,2%</td><td class="sub">Contracción por menor adjudicación de contratos de PTAR. Segmento de proyecto puntual — riesgo de backlog en 2026 si no se reactivan licitaciones públicas.</td></tr>
+        <tr><td>&nbsp;&nbsp;Comisiones Separation</td><td>498</td><td>464</td><td class="neg">-34</td><td class="neg">-6,8%</td><td>1,7%</td><td>1,2%</td><td class="sub">Comisiones por intermediación con entidades separadas del grupo. Participación marginal y estable; no influye materialmente en el resultado.</td></tr>
+        <tr><td>(-) Costo de ventas</td><td>(20.247)</td><td>(25.797)</td><td class="neg">-5.550</td><td class="neg">+27,4%</td><td>69,2%</td><td>65,8%</td><td class="sub">Costos crecen 27,4% vs ingresos 33,9% — eficiencia real en ejecución. La caída de 3,4 pp en carga de costos es el principal driver de expansión del margen bruto.</td></tr>
+        <tr class="sub-hdr"><td>UTILIDAD BRUTA</td><td>9.031</td><td>13.409</td><td class="pos">+4.378</td><td class="pos">+48,5%</td><td>30,8%</td><td>34,2%</td><td class="sub">Expansión sólida de +3,4 pp. Refleja mejor mix de segmentos y eficiencia en costos directos. Mejor margen bruto histórico reciente.</td></tr>
+        <tr><td>Otros ingresos operativos</td><td>2.309</td><td>2.575</td><td class="pos">+266</td><td class="pos">+11,5%</td><td>7,9%</td><td>6,6%</td><td class="sub">Diferencias en cambio favorables y recuperaciones. Componente volátil — no estructural. Su menor participación porcentual en 2025 es sana.</td></tr>
+        <tr><td>(-) Gastos de personal</td><td>(6.911)</td><td>(8.868)</td><td class="neg">-1.957</td><td class="neg">+28,3%</td><td>23,6%</td><td>22,6%</td><td class="sub">Crecen en valor absoluto (+$1.957M) pero caen como % de ingresos — eficiencia relativa positiva. Refleja mayor plantilla para atender el crecimiento de proyectos.</td></tr>
+        <tr><td>(-) Depreciación y amortización</td><td>(500)</td><td>(666)</td><td class="neg">-166</td><td class="neg">+33,2%</td><td>1,7%</td><td>1,7%</td><td class="sub">Incremento por adquisición de equipo y derechos de uso NIIF 16. Gasto no efectivo; se recupera en el EBITDA. Porcentaje estable sobre ingresos.</td></tr>
+        <tr><td>(-) Otros gastos operativos</td><td>(3.111)</td><td>(5.526)</td><td class="neg">-2.415</td><td class="neg">+77,6%</td><td>10,6%</td><td>14,1%</td><td class="sub">⚠ Principal alerta del período. Viáticos (+$836M), servicios externos y gastos de oficina crecen al doble del ritmo de ingresos. Requiere control presupuestal inmediato.</td></tr>
+        <tr class="sub-hdr"><td>RESULTADO OPERATIVO (UAII)</td><td>819</td><td>925</td><td class="pos">+106</td><td class="pos">+12,9%</td><td>2,80%</td><td>2,36%</td><td class="sub">Crece en valor absoluto pero el margen se comprime 0,44 pp. Los otros gastos (+77,6%) neutralizan la ganancia del margen bruto. Punto crítico a gestionar en 2026.</td></tr>
+        <tr><td>Resultado financiero neto</td><td>492</td><td>(290)</td><td class="neg">-782</td><td class="neg">—</td><td>1,7%</td><td>-0,7%</td><td class="sub">Reversión: de ingreso neto ($492M) a costo neto (-$290M). Impacto de diferencia en cambio desfavorable e intereses sobre arrendamientos NIIF 16.</td></tr>
+        <tr><td>(-) Impuesto a las ganancias</td><td>(1.110)</td><td>(323)</td><td class="pos">+787</td><td class="pos">-70,9%</td><td>-3,8%</td><td>-0,8%</td><td class="sub">Reducción del 70,9% por reconocimiento de activo por impuesto diferido Suc. Perú (-$1.093M). Efecto no recurrente — sin este ajuste la carga tributaria sería similar a 2024.</td></tr>
+        <tr class="hdr"><td>RESULTADO NETO</td><td>201</td><td>312</td><td class="pos">+111</td><td class="pos">+55,2%</td><td>0,69%</td><td>0,80%</td><td class="sub">Mejora real del 55,2%, pero parcialmente soportada por el efecto fiscal no recurrente de Perú (~$323M vs $1.110M normalizando). ROE mejoró a 4,81%.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 5 — FLUJOS DE EFECTIVO
+═══════════════════════════════════════════ -->
+<div class="page" id="page-flujos">
+  <div class="kpi-row cols4">
+    <div class="kpi" style="--c:#21c97a"><div class="kpi-lbl">Flujo Operativo Neto</div><div class="kpi-val">$1.741M</div><div class="kpi-meta"><span class="chip dn">▼ -37,7%</span><span class="kpi-prev">2024: $2.792M</span></div></div>
+    <div class="kpi" style="--c:#f59e0b"><div class="kpi-lbl">CAPEX</div><div class="kpi-val">$583M</div><div class="kpi-meta"><span class="chip dn">▲ +72,5%</span><span class="kpi-prev">2024: $338M</span></div></div>
+    <div class="kpi" style="--c:#00b4d8"><div class="kpi-lbl">Free Cash Flow</div><div class="kpi-val">$1.158M</div><div class="kpi-meta"><span class="chip dn">▼ -52,8%</span><span class="kpi-prev">2024: $2.454M</span></div></div>
+    <div class="kpi" style="--c:#8b5cf6"><div class="kpi-lbl">Caja Final</div><div class="kpi-val">$9.313M</div><div class="kpi-meta"><span class="chip up">▲ +$1.140M</span><span class="kpi-prev">Inicio: $8.173M</span></div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Flujos por Actividad — 2024 vs 2025</div><div class="panel-sub">MCOP · Barras agrupadas: negativos = salidas de efectivo</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span></div>
+      <div class="chart-wrap" style="height:260px"><canvas id="flujosChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Puente de Caja 2025</div><div class="panel-sub">Caja inicial → generación → uso → caja final (MCOP)</div></div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cajaChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Estado de Flujos — Conciliación Método Indirecto</div><div class="panel-sub">MCOP · Presenta la reconciliación entre resultado contable y efectivo generado</div></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Rubro</th><th>2024</th><th>2025</th><th>Δ</th><th style="min-width:260px;text-align:left">Interpretación clave</th></tr></thead>
+      <tbody>
+        <tr class="hdr"><td colspan="5">ACTIVIDADES OPERATIVAS — Método indirecto</td></tr>
+        <tr><td>Resultado del ejercicio</td><td>201</td><td>312</td><td class="pos">+111</td><td class="sub">Base de partida. Mejora 55,2% respecto a 2024 — punto de partida sólido para la conciliación.</td></tr>
+        <tr><td>&nbsp;&nbsp;(+) Depreciación y amortización</td><td>433</td><td>596</td><td class="pos">+163</td><td class="sub">Ajuste por gasto no efectivo. El mayor CAPEX en PPE y NIIF 16 aumenta la depreciación; recuperable en el flujo operativo.</td></tr>
+        <tr><td>&nbsp;&nbsp;(−/+) Variación impuesto diferido</td><td>35</td><td>(1.093)</td><td class="neg">-1.128</td><td class="sub">⚠ Ajuste más impactante del período. El activo diferido de Suc. Perú reduce el flujo contable en $1.093M, pero no representa salida real de caja. Efecto no recurrente.</td></tr>
+        <tr><td>&nbsp;&nbsp;(+) Impuesto corriente devengado</td><td>1.110</td><td>1.416</td><td class="neg">+306</td><td class="sub">Mayor carga de impuesto corriente por mayor base gravable en Colombia. Salida real que se materializa en la línea de impuestos pagados.</td></tr>
+        <tr><td>&nbsp;&nbsp;(+/−) Variación capital de trabajo</td><td>2.127</td><td>1.584</td><td class="neg">-543</td><td class="sub">Menor liberación de capital de trabajo vs 2024. Inventarios (+$1.585M) y otros corrientes consumen recursos; parcialmente financiados por mayor pasivo de proveedores IC.</td></tr>
+        <tr class="sub-hdr"><td>Flujo operativo bruto</td><td>3.906</td><td>2.815</td><td class="neg">-1.091</td><td class="sub">Caída del 27,9%, explicada en un 103% por el impuesto diferido Perú. El negocio central genera flujo operativo comparable a 2024.</td></tr>
+        <tr><td>&nbsp;&nbsp;(−) Impuestos efectivamente pagados</td><td>(1.114)</td><td>(1.073)</td><td class="pos">+41</td><td class="sub">Caja pagada al fisco prácticamente estable. El mayor anticipo de 2024 redujo el pago efectivo en 2025.</td></tr>
+        <tr class="sub-hdr"><td>FLUJO OPERATIVO NETO</td><td>2.792</td><td>1.741</td><td class="neg">-1.051</td><td class="sub">Positivo y cubre CAPEX. La caída (-37,7%) es en un 107% explicada por el efecto temporal de Perú. No refleja deterioro estructural del negocio operativo.</td></tr>
+        <tr class="hdr"><td colspan="5">ACTIVIDADES DE INVERSIÓN</td></tr>
+        <tr><td>&nbsp;&nbsp;(−) Adquisición de equipo (CAPEX)</td><td>(301)</td><td>(567)</td><td class="neg">-266</td><td class="sub">CAPEX +88% por inversión en maquinaria para proyectos y nuevos arrendamientos NIIF 16. Señal de crecimiento alineada con el aumento de ingresos +33,9%.</td></tr>
+        <tr><td>&nbsp;&nbsp;(−) Adquisición intangibles</td><td>(37)</td><td>(17)</td><td class="pos">+20</td><td class="sub">Reducción en inversión de software. Plataformas vigentes cubren necesidades actuales sin reemplazo.</td></tr>
+        <tr class="sub-hdr"><td>FLUJO NETO DE INVERSIÓN</td><td>(338)</td><td>(583)</td><td class="neg">-245</td><td class="sub">CAPEX total $583M. FCF/Ingresos = 3,0% — bajo pero sostenible en modelo de servicios no intensivo en activos fijos.</td></tr>
+        <tr class="hdr"><td colspan="5">ACTIVIDADES DE FINANCIACIÓN</td></tr>
+        <tr><td>&nbsp;&nbsp;(−) Pago arrendamientos NIIF 16</td><td>(330)</td><td>(18)</td><td class="pos">+312</td><td class="sub">Reducción por vencimiento y cancelación de contratos de arrendamiento. Libera $312M de caja. Sin dividendos distribuidos ni nueva deuda bancaria.</td></tr>
+        <tr class="sub-hdr"><td>FLUJO NETO DE FINANCIACIÓN</td><td>(330)</td><td>(18)</td><td class="pos">+312</td><td class="sub">Mínima actividad de financiación. Empresa autosuficiente — no requirió nuevo endeudamiento bancario.</td></tr>
+        <tr class="hdr"><td>VARIACIÓN NETA DE CAJA</td><td>2.124</td><td>1.140</td><td class="neg">-984</td><td class="sub">Menor generación de caja neta, pero posición final ($9.313M) es la más alta histórica. La empresa es financieramente sólida y no requiere liquidez externa.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 6A — ENDEUDAMIENTO
+═══════════════════════════════════════════ -->
+<div class="page" id="page-endeudamiento">
+  <div class="ind-kpis k5">
+    <div class="ind-kpi" style="--c:#ef4444"><div class="ik-lbl">Endeudamiento Total</div><div class="ik-val">79,4%</div><div class="ik-prev">2024: 77,8%</div><div class="ik-delta dn">▲ +1,6 pp</div></div>
+    <div class="ind-kpi" style="--c:#f59e0b"><div class="ik-lbl">Independencia Financiera</div><div class="ik-val">20,6%</div><div class="ik-prev">2024: 22,2%</div><div class="ik-delta dn">▼ -1,6 pp</div></div>
+    <div class="ind-kpi" style="--c:#8b5cf6"><div class="ik-lbl">Laverage (Pasivo/Patrimonio)</div><div class="ik-val">3,85x</div><div class="ik-prev">2024: 3,50x</div><div class="ik-delta dn">▲ +0,35x</div></div>
+    <div class="ind-kpi" style="--c:#1b2a4a"><div class="ik-lbl">Deuda CP / Pasivo Total</div><div class="ik-val">92,9%</div><div class="ik-prev">2024: 92,7%</div><div class="ik-delta neu">≈ Estable</div></div>
+    <div class="ind-kpi" style="--c:#21c97a"><div class="ik-lbl">Oblig. Financieras / Pasivo</div><div class="ik-val">1,2%</div><div class="ik-prev">2024: 1,3%</div><div class="ik-delta up">Sin deuda bancaria</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Estructura del Pasivo Total 2025 — $24.938M</div><div class="panel-sub">Barras horizontales proporcionales: lectura inmediata de composición</div></div>
+      <div class="hbars" style="margin-top:12px">
+        <div class="hb-row"><div class="hb-lbl">Provisiones garantía</div><div class="hb-track"><div class="hb-fill" style="width:56.7%;background:#1b2a4a">56,7%</div></div><div class="hb-val">$14.136M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Acreedores IC</div><div class="hb-track"><div class="hb-fill" style="width:31.9%;background:#ef4444">31,9%</div></div><div class="hb-val">$7.957M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Pasivo laboral</div><div class="hb-track"><div class="hb-fill" style="width:4.1%;background:#f59e0b">4,1%</div></div><div class="hb-val">$1.020M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Imp. corriente</div><div class="hb-track"><div class="hb-fill" style="width:2.2%;background:#8b5cf6"> </div></div><div class="hb-val">$541M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Arrendamientos</div><div class="hb-track"><div class="hb-fill" style="width:1.2%;background:#21c97a"> </div></div><div class="hb-val">$289M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Otros</div><div class="hb-track"><div class="hb-fill" style="width:3.9%;background:#c9d4e8"> </div></div><div class="hb-val">$955M</div></div>
+      </div>
+      <div class="hb-note">⚠ Contexto crítico: el 56,7% del pasivo son <strong>provisiones de garantía contractual</strong> — no deuda financiera. Esta distinción es fundamental para interpretar correctamente el nivel de endeudamiento. Sin las provisiones, el endeudamiento real caería al 34,5%.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Financiamiento del Activo — 2024 vs 2025</div><div class="panel-sub">Cada fuente como % del activo total</div></div>
+      <div class="chart-wrap" style="height:230px"><canvas id="estruturaChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Indicadores de Endeudamiento — Análisis Completo</div><div class="panel-sub">Fórmulas, valores y diagnóstico según estándares NIIF / análisis financiero académico</div></div>
+    <div class="tw"><table class="ind-table">
+      <thead><tr><th style="width:20%;text-align:left">Indicador</th><th style="width:15%;text-align:left">Fórmula</th><th style="width:7%">2024</th><th style="width:7%">2025</th><th style="width:9%">Señal</th><th style="text-align:left">Interpretación académica</th></tr></thead>
+      <tbody>
+        <tr><td>Razón de independencia financiera<span class="ind-formula">Patrimonio / Activo total</span></td><td class="ci">6.171/27.776 → 6.483/31.421</td><td class="cn">22,2%</td><td class="cn">20,6%</td><td class="cn"><span class="badge warn">Bajo</span></td><td class="ci">Solo el 20,6% de los activos es financiado por los propietarios (óptimo &gt;40%). Tendencia decreciente preocupante. El alto crecimiento de activos operativos supera la generación de utilidades retenidas.</td></tr>
+        <tr><td>Endeudamiento total<span class="ind-formula">Pasivo total / Activo total</span></td><td class="ci">21.605/27.776 → 24.938/31.421</td><td class="cn">77,8%</td><td class="cn">79,4%</td><td class="cn"><span class="badge alert">Alto</span></td><td class="ci">El 79,4% del activo está financiado por terceros — superior al umbral de riesgo moderado (~60%). Sin embargo, el 56,7% de ese pasivo son provisiones de garantía, no deuda financiera real.</td></tr>
+        <tr><td>Endeudamiento a corto plazo<span class="ind-formula">Pasivo corriente / Pasivo total</span></td><td class="ci">20.039/21.605 → 23.158/24.938</td><td class="cn">92,7%</td><td class="cn">92,9%</td><td class="cn"><span class="badge warn">Vigilar</span></td><td class="ci">Casi toda la deuda vence en el corto plazo, principalmente por provisiones de garantía CP ($12.995M). Debe evaluarse el calendario de vencimientos contractuales para determinar el riesgo real.</td></tr>
+        <tr><td>Apalancamiento a largo plazo<span class="ind-formula">Pasivo LP / Pasivo total</span></td><td class="ci">1.565/21.605 → 1.780/24.938</td><td class="cn">7,2%</td><td class="cn">7,1%</td><td class="cn"><span class="badge ok">Bajo</span></td><td class="ci">Solo el 7,1% de la deuda tiene vencimiento LP. Sin créditos bancarios LP significativos — fortaleza estructural que reduce riesgo de refinanciación en contextos de estrés financiero.</td></tr>
+        <tr><td>Financiación con proveedores<span class="ind-formula">Proveedores / Pasivo total</span></td><td class="ci">3.534/21.605 → 7.957/24.938</td><td class="cn">16,4%</td><td class="cn">31,9%</td><td class="cn"><span class="badge warn">Sube</span></td><td class="ci">Los acreedores IC (Italia, Austria, Suiza) casi se duplicaron como % del pasivo. Concentración en partes relacionadas; riesgo de condiciones de pago desfavorables si el grupo cambia política.</td></tr>
+        <tr><td>Financiación con oblig. financieras<span class="ind-formula">Oblig. financieras / Pasivo total</span></td><td class="ci">271/21.605 → 289/24.938</td><td class="cn">1,3%</td><td class="cn">1,2%</td><td class="cn"><span class="badge ok">Mínimo</span></td><td class="ci">Obligaciones financieras (arrendamientos NIIF 16) prácticamente nulas. No existen créditos bancarios LP — la empresa opera sin apalancamiento financiero bancario. Aspecto positivo diferenciador.</td></tr>
+        <tr><td>Financiación con pasivos laborales<span class="ind-formula">Oblig. laborales / Pasivo total</span></td><td class="ci">821/21.605 → 1.020/24.938</td><td class="cn">3,8%</td><td class="cn">4,1%</td><td class="cn"><span class="badge ok">Normal</span></td><td class="ci">Pasivo laboral CP ($670M) + nuevo plan sucesión LP ($350M) = $1.020M. El plan de sucesión es nuevo en 2025 — componente estructural desde este período.</td></tr>
+        <tr><td>Financiación con impuestos<span class="ind-formula">Impuestos por pagar / Pasivo total</span></td><td class="ci">1.022/21.605 → 541/24.938</td><td class="cn">4,7%</td><td class="cn">2,2%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Reducción significativa (-$481M) por el mayor anticipo de impuesto pagado en 2024 y mejor gestión de compensaciones con retenciones. Señal de gestión tributaria activa.</td></tr>
+        <tr><td>Laverage — Apalancamiento total<span class="ind-formula">Pasivo total / Patrimonio</span></td><td class="ci">21.605/6.171 → 24.938/6.483</td><td class="cn">3,50x</td><td class="cn">3,85x</td><td class="cn"><span class="badge alert">Alto</span></td><td class="ci">Por cada $100 de patrimonio, hay $385 de pasivo total. Se deterioró 0,35x. Aunque el ratio es alto, el denominador incluye provisiones de garantía que no son deuda exigible inmediatamente.</td></tr>
+        <tr><td>Estructura corriente<span class="ind-formula">Pasivo corriente / Activo total</span></td><td class="ci">20.039/27.776 → 23.158/31.421</td><td class="cn">72,1%</td><td class="cn">73,7%</td><td class="cn"><span class="badge warn">Vigilar</span></td><td class="ci">El 73,7% del activo está financiado con pasivos de corto plazo. Alto por las provisiones de garantía; la caja disponible ($9.313M) garantiza operaciones sin presión de liquidez a corto plazo.</td></tr>
+        <tr><td>Estructura de capital<span class="ind-formula">(Pasivo LP + Patrimonio) / Activo total</span></td><td class="ci">(1.565+6.171)/27.776 → (1.780+6.483)/31.421</td><td class="cn">27,9%</td><td class="cn">26,3%</td><td class="cn"><span class="badge warn">Bajo</span></td><td class="ci">Solo el 26,3% tiene financiación de largo plazo (LP + patrimonio). El crecimiento se financia con deuda corriente (principalmente operativa). Riesgo en contracciones del ciclo de negocios.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 6B — LIQUIDEZ
+═══════════════════════════════════════════ -->
+<div class="page" id="page-liquidez">
+  <div class="ind-kpis k5">
+    <div class="ind-kpi" style="--c:#00b4d8"><div class="ik-lbl">Razón Corriente</div><div class="ik-val">1,18x</div><div class="ik-prev">2024: 1,26x</div><div class="ik-delta dn">▼ -0,08x</div></div>
+    <div class="ind-kpi" style="--c:#21c97a"><div class="ik-lbl">Prueba Ácida</div><div class="ik-val">1,00x</div><div class="ik-prev">2024: 1,13x</div><div class="ik-delta dn">▼ -0,13x</div></div>
+    <div class="ind-kpi" style="--c:#3b82f6"><div class="ik-lbl">Liquidez Inmediata 1°</div><div class="ik-val">0,40x</div><div class="ik-prev">2024: 0,41x</div><div class="ik-delta neu">≈ Estable</div></div>
+    <div class="ind-kpi" style="--c:#f59e0b"><div class="ik-lbl">KTN / Pasivo Cte.</div><div class="ik-val">0,18x</div><div class="ik-prev">2024: 0,26x</div><div class="ik-delta dn">▼ -0,08x</div></div>
+    <div class="ind-kpi" style="--c:#8b5cf6"><div class="ik-lbl">Productividad KTNO</div><div class="ik-val">18,3%</div><div class="ik-prev">2024: 33,7%</div><div class="ik-delta up">▲ Mejora eficiencia</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Composición del Activo Corriente 2025</div><div class="panel-sub">Barras horizontales — % sobre activo corriente total ($27.372M)</div></div>
+      <div class="hbars" style="margin-top:12px">
+        <div class="hb-row"><div class="hb-lbl">Cuentas x cobrar</div><div class="hb-track"><div class="hb-fill" style="width:40.1%;background:#00b4d8">40,1%</div></div><div class="hb-val">$10.986M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Efectivo</div><div class="hb-track"><div class="hb-fill" style="width:34.0%;background:#21c97a">34,0%</div></div><div class="hb-val">$9.313M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Inventarios</div><div class="hb-track"><div class="hb-fill" style="width:15.2%;background:#f59e0b">15,2%</div></div><div class="hb-val">$4.152M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Imp. corrientes</div><div class="hb-track"><div class="hb-fill" style="width:9.7%;background:#8b5cf6">9,7%</div></div><div class="hb-val">$2.658M</div></div>
+        <div class="hb-row"><div class="hb-lbl">Otros corrientes</div><div class="hb-track"><div class="hb-fill" style="width:1.0%;background:#c9d4e8"> </div></div><div class="hb-val">$263M</div></div>
+      </div>
+      <div class="hb-note">⚠ Inventarios representan 15,2% del AC (+61,7% vs 2024). Junto con la cartera (40,1%), el 55,3% del activo corriente está comprometido en operaciones (KTO). La prueba ácida cae al 1,00x — exactamente en el límite mínimo.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Indicadores de Liquidez — Comparativo</div><div class="panel-sub">2024 vs 2025 — barras agrupadas (múltiplos)</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span></div>
+      <div class="chart-wrap" style="height:230px"><canvas id="liquidezChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Indicadores de Liquidez — Análisis Completo</div><div class="panel-sub">Incluye Capital de Trabajo y sus variantes operativas</div></div>
+    <div class="tw"><table class="ind-table">
+      <thead><tr><th style="width:20%;text-align:left">Indicador</th><th style="width:15%;text-align:left">Fórmula</th><th style="width:8%">2024</th><th style="width:8%">2025</th><th style="width:9%">Señal</th><th style="text-align:left">Interpretación académica</th></tr></thead>
+      <tbody>
+        <tr><td>KT — Capital de trabajo<span class="ind-formula">Activo corriente</span></td><td class="ci">$25.291M → $27.372M</td><td class="cn">$25.291M</td><td class="cn">$27.372M</td><td class="cn"><span class="badge ok">Crece</span></td><td class="ci">Recursos de corto plazo +8,2%. Caja (+$1.140M) e inventarios (+$1.585M) lideran el incremento. Señal de mayor actividad operativa y capacidad para atender compromisos corrientes.</td></tr>
+        <tr><td>% KT<span class="ind-formula">KT / Activo total</span></td><td class="ci">25.291/27.776 → 27.372/31.421</td><td class="cn">91,1%</td><td class="cn">87,1%</td><td class="cn"><span class="badge info">Alto</span></td><td class="ci">El 87% del activo es corriente — empresa intensiva en capital de trabajo, propio del modelo de servicios de ingeniería por proyectos. La leve reducción (4 pp) es positiva.</td></tr>
+        <tr><td>KTN — Capital de trabajo neto<span class="ind-formula">Activo corriente − Pasivo corriente</span></td><td class="ci">25.291−20.039 → 27.372−23.158</td><td class="cn">$5.252M</td><td class="cn">$4.214M</td><td class="cn"><span class="badge warn">Cae</span></td><td class="ci">El colchón neto de corto plazo cayó $1.038M (-19,8%). Principal causa: acreedores comerciales IC +$4.423M. Tendencia que requiere seguimiento en 2026 ante potencial contracción.</td></tr>
+        <tr><td>% KTN<span class="ind-formula">KTN / KT</span></td><td class="ci">5.252/25.291 → 4.214/27.372</td><td class="cn">20,8%</td><td class="cn">15,4%</td><td class="cn"><span class="badge warn">Reduce</span></td><td class="ci">Margen de seguridad bajó 5,4 pp. El KTN representa el 15,4% del activo corriente — positivo pero con tendencia decreciente que señala compresión del holgura operativa.</td></tr>
+        <tr><td>KTO — Capital de trabajo operativo<span class="ind-formula">Deudores + Inventarios</span></td><td class="ci">10.826+2.567 → 10.986+4.152</td><td class="cn">$13.393M</td><td class="cn">$15.138M</td><td class="cn"><span class="badge info">Crece</span></td><td class="ci">Recursos operativos comprometidos en proyectos crecen +$1.745M. El mayor inventario WIP refleja proyectos activos en Colombia y Perú — señal de backlog robusto.</td></tr>
+        <tr><td>% KTO<span class="ind-formula">KTO / KT</span></td><td class="ci">13.393/25.291 → 15.138/27.372</td><td class="cn">52,9%</td><td class="cn">55,3%</td><td class="cn"><span class="badge info">Normal</span></td><td class="ci">El 55,3% del activo corriente está comprometido en operaciones. Consistente con el modelo de negocio por contratos. Leve incremento por acumulación de inventarios.</td></tr>
+        <tr><td>KTNO — Capital de trabajo neto operativo<span class="ind-formula">KTO − Proveedores</span></td><td class="ci">13.393−3.534 → 15.138−7.957</td><td class="cn">$9.859M</td><td class="cn">$7.181M</td><td class="cn"><span class="badge warn">Cae</span></td><td class="ci">La empresa debe financiar $7.181M de su operación con recursos propios. Cayó $2.678M (-27,2%) porque los proveedores IC financian más operación — positivo si las condiciones son favorables.</td></tr>
+        <tr><td>% KTNO<span class="ind-formula">KTNO / KTO</span></td><td class="ci">9.859/13.393 → 7.181/15.138</td><td class="cn">73,6%</td><td class="cn">47,4%</td><td class="cn"><span class="badge warn">Cae</span></td><td class="ci">Solo el 47,4% del KTO es financiado con recursos propios vs 73,6% en 2024. Los proveedores IC financian más operación — reduce la necesidad de capital propio pero aumenta dependencia del grupo.</td></tr>
+        <tr><td>Productividad KTO<span class="ind-formula">KTO / Ventas</span></td><td class="ci">13.393/29.278 → 15.138/39.206</td><td class="cn">45,7%</td><td class="cn">38,6%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Se requieren menos recursos corrientes operativos por cada peso de ventas generado. Mejora de 7,1 pp — mayor eficiencia del capital de trabajo respecto al crecimiento de ingresos.</td></tr>
+        <tr><td>Productividad KTNO<span class="ind-formula">KTNO / Ventas</span></td><td class="ci">9.859/29.278 → 7.181/39.206</td><td class="cn">33,7%</td><td class="cn">18,3%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Fuerte reducción de 15,4 pp — se necesitan muchos menos recursos propios por peso vendido. Mejora por el mayor crédito de proveedores IC y crecimiento acelerado de ingresos.</td></tr>
+        <tr><td>Razón corriente<span class="ind-formula">Activo corriente / Pasivo corriente</span></td><td class="ci">25.291/20.039 → 27.372/23.158</td><td class="cn">1,26x</td><td class="cn">1,18x</td><td class="cn"><span class="badge warn">Reduce</span></td><td class="ci">Por cada $100 de deuda corriente hay $118 de activos corrientes. El deterioro de 0,08x obedece al alza de proveedores IC. Positivo pero la tendencia descendente merece seguimiento.</td></tr>
+        <tr><td>Inversa razón corriente<span class="ind-formula">[1 − (1/RC)] × 100</span></td><td class="ci">[1−1/1,26]×100 → [1−1/1,18]×100</td><td class="cn">20,5%</td><td class="cn">15,3%</td><td class="cn"><span class="badge warn">Cae</span></td><td class="ci">La empresa podría reducir su activo corriente solo un 15,3% sin comprometer el pago de deudas corrientes. Margen de seguridad comprimido 5,2 pp respecto a 2024.</td></tr>
+        <tr><td>Prueba ácida<span class="ind-formula">(AC − Inventarios) / Pasivo corriente</span></td><td class="ci">(25.291−2.567)/20.039 → (27.372−4.152)/23.158</td><td class="cn">1,13x</td><td class="cn">1,00x</td><td class="cn"><span class="badge warn">Límite</span></td><td class="ci">Exactamente 1,00x — el límite mínimo aceptable. Sin inventarios se cubren exactamente las deudas corrientes. El crecimiento de inventarios (+61,7%) explica la caída. Monitorear rotación de inventarios.</td></tr>
+        <tr><td>Liquidez inmediata 1er grado<span class="ind-formula">(Efectivo + Inversiones) / Pasivo cte</span></td><td class="ci">8.173/20.039 → 9.313/23.158</td><td class="cn">0,41x</td><td class="cn">0,40x</td><td class="cn"><span class="badge ok">Adecuado</span></td><td class="ci">Con solo el efectivo disponible ($9.313M) se cubre el 40% del pasivo corriente. Considerando la naturaleza de provisiones del pasivo, la empresa está en posición de caja muy sólida.</td></tr>
+        <tr><td>Liquidez inmediata 2° grado<span class="ind-formula">(Efectivo + Deudores) / Pasivo cte</span></td><td class="ci">(8.173+10.826)/20.039 → (9.313+10.986)/23.158</td><td class="cn">0,95x</td><td class="cn">0,88x</td><td class="cn"><span class="badge warn">Vigilar</span></td><td class="ci">Con caja + cartera se cubre el 88% del pasivo corriente. No llega al 100%, pero ninguno de los dos años lo ha superado. La calidad de la cartera ($10.986M a 60 días) es determinante.</td></tr>
+        <tr><td>Fondo de maniobra sobre deudas CP<span class="ind-formula">KTN / Pasivo corriente</span></td><td class="ci">5.252/20.039 → 4.214/23.158</td><td class="cn">0,26x</td><td class="cn">0,18x</td><td class="cn"><span class="badge alert">Bajo</span></td><td class="ci">Rango óptimo: 0,50x–1,00x. El KTN cubre solo el 18% del pasivo corriente — muy por debajo del óptimo. La tendencia decreciente es preocupante; debe recuperarse hacia 0,30x en 2026.</td></tr>
+        <tr><td>Solvencia financiera<span class="ind-formula">Activo total / Pasivo total</span></td><td class="ci">27.776/21.605 → 31.421/24.938</td><td class="cn">1,29x</td><td class="cn">1,26x</td><td class="cn"><span class="badge warn">Reduce</span></td><td class="ci">Por cada peso de deuda hay $1,26 en activos. Positivo, pero en reducción. El mínimo recomendado para empresas de servicios es 1,50x — está 19% por debajo de ese umbral.</td></tr>
+        <tr><td>Relación deudores / proveedores<span class="ind-formula">Deudores / Proveedores</span></td><td class="ci">10.826/3.534 → 10.986/7.957</td><td class="cn">3,06x</td><td class="cn">1,38x</td><td class="cn"><span class="badge warn">Comprime</span></td><td class="ci">En 2024, la cartera triplicaba las cuentas por pagar. En 2025 casi se igualan (1,38x). El fuerte crecimiento de acreedores IC (+125%) es la causa. Riesgo de desequilibrio si la cartera se demora.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 6C — RENTABILIDAD
+═══════════════════════════════════════════ -->
+<div class="page" id="page-rentabilidad">
+  <div class="ind-kpis k4">
+    <div class="ind-kpi" style="--c:#21c97a"><div class="ik-lbl">Margen Bruto</div><div class="ik-val">34,2%</div><div class="ik-prev">2024: 30,8%</div><div class="ik-delta up">▲ +3,4 pp — Mejor histórico</div></div>
+    <div class="ind-kpi" style="--c:#f59e0b"><div class="ik-lbl">Margen Operativo</div><div class="ik-val">2,36%</div><div class="ik-prev">2024: 2,80%</div><div class="ik-delta dn">▼ -0,44 pp — Alerta gastos</div></div>
+    <div class="ind-kpi" style="--c:#8b5cf6"><div class="ik-lbl">ROE</div><div class="ik-val">4,81%</div><div class="ik-prev">2024: 3,26%</div><div class="ik-delta up">▲ +1,55 pp</div></div>
+    <div class="ind-kpi" style="--c:#ef4444"><div class="ik-lbl">ROA</div><div class="ik-val">0,99%</div><div class="ik-prev">2024: 0,72%</div><div class="ik-delta up">▲ +0,27 pp</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Cascada de Márgenes 2025</div><div class="panel-sub">Del margen bruto al margen neto — cada componente como % de ingresos</div></div>
+      <div class="chart-wrap" style="height:230px"><canvas id="rentCascadaChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Comparativo de Indicadores — 2024 vs 2025</div><div class="panel-sub">Barras agrupadas — escala % · permite comparación directa</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#21c97a"></span>2025</span></div>
+      <div class="chart-wrap" style="height:230px"><canvas id="rentChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <div class="panel-hd"><div class="panel-title">Indicadores de Rentabilidad — Análisis Completo</div><div class="panel-sub">Estándares CFA / académicos · ROE descompuesto por Dupont</div></div>
+    <div class="tw"><table class="ind-table">
+      <thead><tr><th style="width:20%;text-align:left">Indicador</th><th style="width:15%;text-align:left">Fórmula</th><th style="width:7%">2024</th><th style="width:7%">2025</th><th style="width:9%">Señal</th><th style="text-align:left">Interpretación académica</th></tr></thead>
+      <tbody>
+        <tr><td>Margen bruto<span class="ind-formula">Utilidad bruta / Ventas</span></td><td class="ci">9.031/29.278 → 13.409/39.206</td><td class="cn">30,8%</td><td class="cn">34,2%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">De cada $100 vendidos, $34,2 quedan para cubrir gastos operativos. Expansión de +3,4 pp por mejor mix de segmentos (más servicios, menos PTAR) y eficiencia en costos directos.</td></tr>
+        <tr><td>Margen operativo (UAII)<span class="ind-formula">UAII / Ventas</span></td><td class="ci">819/29.278 → 925/39.206</td><td class="cn">2,80%</td><td class="cn">2,36%</td><td class="cn"><span class="badge warn">Cae</span></td><td class="ci">⚠ Señal de alerta. El margen operativo cae 0,44 pp pese al crecimiento de ingresos. Los otros gastos operativos (+77,6%) neutralizan la ganancia del margen bruto. Punto crítico de gestión.</td></tr>
+        <tr><td>Margen neto<span class="ind-formula">Utilidad neta / Ventas</span></td><td class="ci">201/29.278 → 312/39.206</td><td class="cn">0,69%</td><td class="cn">0,80%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Mejora por reducción del impuesto efectivo (diferido Perú) y reversión del costo financiero neto. Nivel bajo pero coherente con el sector servicios de ingeniería por proyectos.</td></tr>
+        <tr><td>Carga de costos de ventas<span class="ind-formula">Costo de ventas / Ventas</span></td><td class="ci">20.247/29.278 → 25.797/39.206</td><td class="cn">69,2%</td><td class="cn">65,8%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Los costos directos bajan 3,4 pp como % de ventas. Eficiencia real en la ejecución contractual y mejor mix. Es el principal factor positivo de rentabilidad en 2025.</td></tr>
+        <tr><td>Margen EBITDA<span class="ind-formula">(UAII + D&A) / Ventas</span></td><td class="ci">(819+500)/29.278 → (925+666)/39.206</td><td class="cn">4,51%</td><td class="cn">4,06%</td><td class="cn"><span class="badge warn">Leve baja</span></td><td class="ci">EBITDA 2025: $1.591M. Crece en valor absoluto (+20,6%) pero cae en % por el fuerte crecimiento de la base de ingresos y el aumento de gastos operativos (viáticos, servicios externos).</td></tr>
+        <tr><td>ROA — Rendimiento del activo<span class="ind-formula">Utilidad neta / Activo total</span></td><td class="ci">201/27.776 → 312/31.421</td><td class="cn">0,72%</td><td class="cn">0,99%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Por cada $100 en activos se generan $0,99 de utilidad neta. Mejora significativa (+0,27 pp). Para superar el costo de capital estimado (8-10%) se requiere multiplicar márgenes — objetivo de mediano plazo.</td></tr>
+        <tr><td>ROE — Rendimiento del patrimonio<span class="ind-formula">Utilidad neta / Patrimonio</span></td><td class="ci">201/6.171 → 312/6.483</td><td class="cn">3,26%</td><td class="cn">4,81%</td><td class="cn"><span class="badge ok">Mejora</span></td><td class="ci">Rentabilidad para propietarios mejoró 1,55 pp. El apalancamiento (D/E 3,85x) amplifica el ROE respecto al ROA (efecto Dupont). Meta de largo plazo: superar el 8% (costo de capital equity).</td></tr>
+        <tr><td>Descomposición DuPont — ROE<span class="ind-formula">Margen neto × Rotación activos × Multiplicador</span></td><td class="ci">0,69% × 1,054 × 4,50x → 0,80% × 1,248 × 4,85x</td><td class="cn">3,26%</td><td class="cn">4,81%</td><td class="cn"><span class="badge info">Análisis</span></td><td class="ci">Los tres factores DuPont mejoran en 2025: margen neto (+11 pp relativo), rotación de activos (+18,4%) y multiplicador de equity (+7,8%). El ROE mejora por las tres palancas simultáneamente.</td></tr>
+        <tr><td>Potencial de utilidad (ROA operativo)<span class="ind-formula">UAII / Activo total</span></td><td class="ci">819/27.776 → 925/31.421</td><td class="cn">2,95%</td><td class="cn">2,94%</td><td class="cn"><span class="badge neu">Estable</span></td><td class="ci">La rentabilidad operativa sobre activos es prácticamente plana — el crecimiento de activos (13,1%) absorbió exactamente la mejora en UAII (12,9%). Para superar el WACC se debe mejorar el margen operativo.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 7 — DIAGNÓSTICO INTEGRAL
+     Best practice: scorecard → narrativa → FODA financiero
+     → prospectiva → recomendaciones accionables
+═══════════════════════════════════════════ -->
+<div class="page" id="page-diagnostico">
+
+  <!-- Scorecard: semáforo por dimensión financiera -->
+  <div class="sec-div" style="--c:#00b4d8;margin-bottom:10px">Scorecard de Salud Financiera — ANDRITZ Hydro Ltda. 2025</div>
+  <div class="scorecard" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc ok"><div class="sc-dim">Crecimiento</div><div class="sc-val">+33,9%</div><span class="sc-sig">● Sobresaliente</span></div>
+    <div class="sc ok"><div class="sc-dim">Margen Bruto</div><div class="sc-val">34,2%</div><span class="sc-sig">● Sólido</span></div>
+    <div class="sc alert"><div class="sc-dim">Margen Operativo</div><div class="sc-val">2,36%</div><span class="sc-sig">● Alerta — cae</span></div>
+    <div class="sc ok"><div class="sc-dim">Posición de Caja</div><div class="sc-val">$9.313M</div><span class="sc-sig">● Muy sólida</span></div>
+    <div class="sc warn"><div class="sc-dim">Endeudamiento</div><div class="sc-val">79,4%</div><span class="sc-sig">● Vigilar</span></div>
+    <div class="sc warn"><div class="sc-dim">Razón Corriente</div><div class="sc-val">1,18x</div><span class="sc-sig">● Comprimiéndose</span></div>
+    <div class="sc ok"><div class="sc-dim">FCF</div><div class="sc-val">$1.158M</div><span class="sc-sig">● Positivo</span></div>
+    <div class="sc ok"><div class="sc-dim">Auditoría</div><div class="sc-val">Limpia</div><span class="sc-sig">● Sin salvedades</span></div>
+  </div>
+
+  <!-- Narrativa integradora -->
+  <div class="narrative">
+    <h4>Narrativa Financiera Integral — Diagnóstico 2025</h4>
+    <p><strong>El año 2025 presenta una paradoja financiera que exige lectura cuidadosa:</strong> ANDRITZ Hydro Ltda. creció sus ingresos un 33,9% y su utilidad neta un 55,2%, mientras su margen operativo se comprimió. Esto se explica porque los gastos operativos —viáticos, servicios externos y gastos de oficina— crecieron al 77,6%, casi el doble de los ingresos, neutralizando la expansión del margen bruto (+3,4 pp) que la compañía logró a través de una mejor mezcla de negocio.</p>
+    <p><strong>La posición de endeudamiento (79,4%) es aparentemente alta, pero engañosa en su naturaleza:</strong> el 56,7% del pasivo total son provisiones de garantía contractual —no deuda financiera exigible inmediatamente— y el 1,2% restante de obligaciones financieras son arrendamientos NIIF 16. La empresa no tiene deuda bancaria, lo que es una fortaleza estructural importante. Sin las provisiones de garantía, el endeudamiento real caería al 34,5%.</p>
+    <p><strong>El riesgo de liquidez es moderado y gestionable:</strong> la prueba ácida llegó exactamente a 1,00x (el límite mínimo) y el fondo de maniobra sobre deudas corrientes cayó a 0,18x (vs óptimo de 0,50x–1,00x). Sin embargo, la posición de caja ($9.313M) cubre 4,8 meses de gastos operativos y el flujo operativo es consistentemente positivo. El cierre de la Sucursal Perú (2026-2027) es el mayor riesgo identificado, por el potencial impacto patrimonial y la necesidad de recuperar $6,66B en cobros pendientes.</p>
+  </div>
+
+  <!-- FODA financiero -->
+  <div class="sec-div" style="--c:#21c97a">Análisis FODA Financiero</div>
+  <div class="foda">
+    <div class="foda-card f">
+      <div class="foda-hd"><div class="foda-ttl g">✓ Fortalezas</div><span class="foda-chip">6 factores</span></div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Ingresos +33,9% con expansión del margen bruto 30,8% → 34,2%</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Utilidad neta +55,2% ($312M) — mayor rentabilidad histórica reciente</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Caja $9.313M sin restricciones — posición histórica máxima</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Sin deuda bancaria LP — autonomía financiera frente al mercado</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Diversificación geográfica: Colombia, Perú, IC 10+ países</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#16a34a"></span>Opinión de auditoría limpia — GBP Audit S.A.S.</div>
+    </div>
+    <div class="foda-card o">
+      <div class="foda-hd"><div class="foda-ttl o">⚠ Debilidades</div><span class="foda-chip">5 factores</span></div>
+      <div class="foda-item"><span class="foda-dot" style="background:#c2410c"></span>Otros gastos operativos +77,6% — sin control presupuestal claro</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#c2410c"></span>Margen operativo cae 2,80% → 2,36% pese a mayor volumen</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#c2410c"></span>Prueba ácida 1,00x — en el límite mínimo aceptable</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#c2410c"></span>FCF cae -52,8% — menor generación de caja libre</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#c2410c"></span>PTAR -27,1%: riesgo de backlog en 2026 sin nuevos contratos</div>
+    </div>
+    <div class="foda-card d">
+      <div class="foda-hd"><div class="foda-ttl b">→ Oportunidades</div><span class="foda-chip">4 factores</span></div>
+      <div class="foda-item"><span class="foda-dot" style="background:#1d4ed8"></span>Transición energética: creciente demanda O&M en centrales existentes</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#1d4ed8"></span>Plan Energético Nacional: expansión contratos CH en Colombia</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#1d4ed8"></span>Recuperación cobros Perú $6,66B antes del cierre 2026-2027</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#1d4ed8"></span>Digitalización: contratos de monitoreo predictivo remoto (mayor margen)</div>
+    </div>
+    <div class="foda-card a">
+      <div class="foda-hd"><div class="foda-ttl r">✕ Amenazas</div><span class="foda-chip">4 factores</span></div>
+      <div class="foda-item"><span class="foda-dot" style="background:#b91c1c"></span>Cierre Suc. Perú 2026-2027: pérdida operativa -$710M + impactos patrimoniales</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#b91c1c"></span>Concentración IC Italy/Austria: acreedores +125%, riesgo EUR/COP</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#b91c1c"></span>Proceso DIAN: sanción $165,7M (pagada parcialmente $26,1M)</div>
+      <div class="foda-item"><span class="foda-dot" style="background:#b91c1c"></span>Provisiones garantía $14,1B (56% pasivos) — ejecución contractual latente</div>
+    </div>
+  </div>
+
+  <!-- Radar + tendencias -->
+  <div class="sec-div" style="--c:#8b5cf6">Visualización Multidimensional</div>
+  <div class="grid g2" style="margin-bottom:12px">
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Radar de Posición Financiera</div><div class="panel-sub">Escala normalizada 0–100 por dimensión — 2024 vs 2025</div></div>
+      <div class="leg"><span class="leg-item"><span class="leg-dot" style="background:#c9d4e8"></span>2024</span><span class="leg-item"><span class="leg-dot" style="background:#00b4d8"></span>2025</span></div>
+      <div class="chart-wrap" style="height:270px"><canvas id="radarChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hd"><div class="panel-title">Tendencias Clave 2024 → 2025</div><div class="panel-sub">Bullet chart: barra gris = 2024, color = 2025, porcentaje = variación</div></div>
+      <div class="bullet-wrap" id="trendBars"></div>
+    </div>
+  </div>
+
+  <!-- Perspectiva prospectiva -->
+  <div class="sec-div" style="--c:#f59e0b">Perspectiva Prospectiva</div>
+  <div class="prosp">
+    <div class="prosp-card sh">
+      <div class="prosp-hz">Corto Plazo — 2026</div>
+      <div class="prosp-ttl">Acciones críticas inmediatas</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Implementar control mensual de gastos operativos con KPIs por partida</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Gestionar cobros Perú $6,66B antes del cierre formal</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Regularizar proceso DIAN — negociar saldo pendiente $139,6M</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Reactivar pipeline PTAR: mínimo 1 contrato nuevo adjudicado</div>
+    </div>
+    <div class="prosp-card md">
+      <div class="prosp-hz">Mediano Plazo — 2026-2027</div>
+      <div class="prosp-ttl">Prioridades estratégicas</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Recuperar margen operativo ≥ 2,8% mediante gestión de gastos</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Monitorear y gestionar impacto patrimonial del cierre Perú</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Diversificar proveedores para reducir dependencia IC Italy/Austria</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Reducir D/E hacia 3,3x mediante retención de utilidades</div>
+    </div>
+    <div class="prosp-card lg">
+      <div class="prosp-hz">Largo Plazo — 2028+</div>
+      <div class="prosp-ttl">Visión de sostenibilidad</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>ROE objetivo ≥ 8% (superar costo de capital equity)</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Independencia financiera ≥ 30% (hoy: 20,6%)</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Primer reparto de dividendos sostenible (utilidades acum. $4,25B)</div>
+      <div class="prosp-item"><span class="prosp-arr">→</span>Digitalización O&M para mayor margen y recurrencia contractual</div>
+    </div>
+  </div>
+
+  <!-- Recomendaciones -->
+  <div class="sec-div" style="--c:#ef4444">Recomendaciones Accionables</div>
+  <div class="recom-grid">
+    <div class="recom">
+      <div class="recom-n">01</div>
+      <div>
+        <div class="recom-ttl">Control urgente de gastos operativos</div>
+        <div class="recom-txt">Los otros gastos operativos crecieron 77,6% vs ingresos 33,9%. Implementar presupuesto por partida con revisión mensual. Auditar viáticos (+$836M), servicios externos y gastos de oficina. Meta: reducir la partida al 11% de ingresos en 2026 (vs 14,1% actual).</div>
+        <span class="recom-badge rb-red">Urgente 2026</span>
+      </div>
+    </div>
+    <div class="recom">
+      <div class="recom-n">02</div>
+      <div>
+        <div class="recom-ttl">Gestión del cierre Sucursal Perú</div>
+        <div class="recom-txt">Provisionar impactos patrimoniales 2026-2027. Gestionar activamente el cobro de $6,66B de cuentas pendientes antes del cierre formal. Monitorear la conversión del impuesto diferido acumulado ($2,828B) — riesgo de deterioro si no se materializa.</div>
+        <span class="recom-badge rb-red">Urgente 2026-2027</span>
+      </div>
+    </div>
+    <div class="recom">
+      <div class="recom-n">03</div>
+      <div>
+        <div class="recom-ttl">Reducir concentración en proveedores IC</div>
+        <div class="recom-txt">Los acreedores IC (Italy, Austria, Suiza) pasaron de 16,4% a 31,9% del pasivo. Diversificar base de proveedores y evaluar alternativas locales para reducir exposición EUR/COP. Implementar coberturas cambiarias adicionales para compras IC &gt;$1B.</div>
+        <span class="recom-badge rb-amber">Prioritario</span>
+      </div>
+    </div>
+    <div class="recom">
+      <div class="recom-n">04</div>
+      <div>
+        <div class="recom-ttl">Monitoreo de estructura financiera</div>
+        <div class="recom-txt">Establecer covenant interno D/E &lt; 3,5x con reporte mensual. Mantener razón corriente &gt; 1,20x. Evaluar distribución parcial de utilidades retenidas $4,25B para fortalecer capital propio. Seguimiento trimestral de la prueba ácida (objetivo: recuperar 1,10x).</div>
+        <span class="recom-badge rb-green">Estratégico</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── Navigation ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Color palette ──
+const DARK='#1b2a4a', TEAL='#00b4d8', GREEN='#21c97a', AMBER='#f59e0b',
+      RED='#ef4444', PURPLE='#8b5cf6', GRAY='#c9d4e8', BLUE='#3b82f6';
+
+// ── Common chart defaults ──
+Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+Chart.defaults.plugins.legend.display = false;
+
+const ax = (pct=false, mcop=false) => ({
+  x: { grid:{display:false}, ticks:{font:{size:10},color:'#888'} },
+  y: { grid:{color:'#f0f2f5'}, ticks:{font:{size:10},color:'#888',
+    callback: v => pct ? v+'%' : mcop ? '$'+v.toLocaleString()+'M' : v
+  }}
+});
+const tip = (fmt) => ({ plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: fmt }}}});
+
+// ── 1. Waterfall — Cascada de resultados ──
+// Proper waterfall: offset stacking so bars float at the right position
+(function(){
+  const labels = ['Ingresos','− Costos','Ut. Bruta','Otros Ing.','− G.Personal','− D&A','− Otros G.','UAII','± Financ.','± Impuesto','Res. Neto'];
+  const vals   = [39206, -25797, 13409, 2575, -8868, -666, -5526, 925, -290, -323, 312];
+  const colors = [TEAL, RED, TEAL, GREEN, RED, RED, RED, AMBER, RED, GREEN, GREEN];
+  // running totals for float offset
+  let run = 0;
+  const offsets = vals.map((v,i) => {
+    // subtotals (indices 2, 7, 10) start from 0
+    if([2,7,10].includes(i)){ run = 0; return 0; }
+    const off = v < 0 ? run + v : run;
+    run += v;
+    if([2,7,10].includes(i+1)) run = vals[i+1] >= 0 ? 0 : 0; // reset for next subtotal
+    return off;
+  });
+  new Chart(document.getElementById('waterfallChart'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        // invisible base for floating effect
+        { data: offsets, backgroundColor:'transparent', borderWidth:0, barPercentage:.5 },
+        { data: vals.map(v => Math.abs(v)), backgroundColor: colors, borderRadius:3, barPercentage:.5 }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx => {
+        if(ctx.datasetIndex===0) return null;
+        const v = vals[ctx.dataIndex];
+        return ' '+(v<0?'-':'')+'$'+Math.abs(v).toLocaleString()+'M';
+      }}}},
+      scales:{
+        x:{ stacked:true, grid:{display:false}, ticks:{font:{size:9.5},color:'#888'} },
+        y:{ stacked:true, grid:{color:'#f0f2f5'}, ticks:{font:{size:10},color:'#888', callback:v=>'$'+v.toLocaleString()+'M'} }
+      }
+    }
+  });
+})();
+
+// ── 2. Ingresos por segmento ──
+new Chart(document.getElementById('ingresosChart'),{
+  type:'bar',
+  data:{
+    labels:['Servicios CH','Repuestos CH/POC','Maquinaria PTAR','Comisiones Sep.'],
+    datasets:[
+      {label:'2024', data:[11617,9008,8154,498], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[19058,13740,5945,464], backgroundColor:TEAL, borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,...tip(ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'),...{scales:ax(false,true)}}
+});
+
+// ── 3. Márgenes ──
+new Chart(document.getElementById('margenesChart'),{
+  type:'bar',
+  data:{
+    labels:['Margen Bruto','Margen EBITDA','Margen Operativo','Margen Neto'],
+    datasets:[
+      {label:'2024', data:[30.8,4.51,2.80,0.69], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[34.2,4.06,2.36,0.80], backgroundColor:GREEN, borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,...tip(ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(2)+'%'),scales:ax(true)}
+});
+
+// ── 4. Balance — Estructura de financiamiento (grouped bar, NOT donut) ──
+new Chart(document.getElementById('balanceChart'),{
+  type:'bar',
+  data:{
+    labels:['Pas. Corriente','Pas. LP','Patrimonio'],
+    datasets:[
+      {label:'2024 (% AT)', data:[72.1,5.6,22.2], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025 (% AT)', data:[73.7,5.7,20.6], backgroundColor:[RED,AMBER,GREEN], borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{font:{size:10},color:'#666',boxWidth:10}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>v+'%'},max:80}
+    }
+  }
+});
+
+// ── 5. Activos corrientes ──
+new Chart(document.getElementById('activoCorrChart'),{
+  type:'bar',
+  data:{
+    labels:['Efectivo','Ctas. x Cobrar','Inventarios','Imp. Corr.','Otros'],
+    datasets:[
+      {label:'2024', data:[8173,10826,2567,3646,78], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[9313,10986,4152,2658,263], backgroundColor:TEAL, borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,...tip(ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'),scales:ax(false,true)}
+});
+
+// ── 6. Pasivo corriente ──
+new Chart(document.getElementById('pasivoCorrChart'),{
+  type:'bar',
+  data:{
+    labels:['Acreed. IC','Provisiones','Benef.Empl.','Imp.Cte.','Otros'],
+    datasets:[
+      {label:'2024', data:[3534,13612,821,1022,1050], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[7957,12995,670,541,995], backgroundColor:RED, borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,...tip(ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'),scales:ax(false,true)}
+});
+
+// ── 7. Patrimonio apilado ──
+new Chart(document.getElementById('patrimonioChart'),{
+  type:'bar',
+  data:{
+    labels:['2024','2025'],
+    datasets:[
+      {label:'Capital', data:[696,696], backgroundColor:DARK, borderRadius:0},
+      {label:'Reservas', data:[1223,1223], backgroundColor:BLUE, borderRadius:0},
+      {label:'Res. Acum.', data:[4008,4252], backgroundColor:GREEN, borderRadius:0},
+      {label:'Res. Ejercicio', data:[244,312], backgroundColor:AMBER, borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{font:{size:10},color:'#666',boxWidth:10}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'}}},
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{size:12},color:'#888'}},
+      y:{stacked:true,grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>'$'+v.toLocaleString()+'M'}}
+    }
+  }
+});
+
+// ── 8. Segmentos resultados ──
+new Chart(document.getElementById('segmentosChart'),{
+  type:'bar',
+  data:{
+    labels:['Servicios CH','Repuestos CH/POC','Maquinaria PTAR','Comisiones Sep.'],
+    datasets:[
+      {label:'2024', data:[11617,9008,8154,498], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[19058,13740,5945,464], backgroundColor:TEAL, borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,...tip(ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'),scales:ax(false,true)}
+});
+
+// ── 9. Flujos por actividad ──
+new Chart(document.getElementById('flujosChart'),{
+  type:'bar',
+  data:{
+    labels:['Op. Bruto','Imp. Pagados','Op. Neto','Inversión','Financiación','Var. Caja'],
+    datasets:[
+      {label:'2024', data:[3906,-1114,2792,-338,-330,2124], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[2815,-1073,1741,-583,-18,1140], backgroundColor:TEAL, borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y;return' '+ctx.dataset.label+': '+(v<0?'-':'')+'$'+Math.abs(v).toLocaleString()+'M'}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString()+'M'}}
+    }
+  }
+});
+
+// ── 10. Puente de caja (waterfall horizontal style) ──
+new Chart(document.getElementById('cajaChart'),{
+  type:'bar',
+  data:{
+    labels:['Caja Inicial','+ Flujo Operativo','− CAPEX','− Financiación','= Caja Final'],
+    datasets:[{
+      data:[8173,1741,-583,-18,9313],
+      backgroundColor:[GRAY,GREEN,RED,GRAY,TEAL],
+      borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y;return' '+(v<0?'-':'')+'$'+Math.abs(v).toLocaleString()+'M'}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>'$'+v.toLocaleString()+'M'}}
+    }
+  }
+});
+
+// ── 11. Radar diagnóstico ──
+new Chart(document.getElementById('radarChart'),{
+  type:'radar',
+  data:{
+    labels:['Crecimiento\nIngresos','Margen Bruto','Margen\nOperativo','Liquidez\nCorriente','Cobertura\nCaja','Rentabilidad\nPatrimonio'],
+    datasets:[
+      {label:'2024', data:[40,62,56,72,68,33], backgroundColor:'rgba(201,212,232,.2)', borderColor:GRAY, pointBackgroundColor:GRAY, pointRadius:4, borderWidth:2},
+      {label:'2025', data:[75,68,47,59,72,48], backgroundColor:'rgba(0,180,216,.15)', borderColor:TEAL, pointBackgroundColor:TEAL, pointRadius:4, borderWidth:2}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{font:{size:10},color:'#666',boxWidth:10}}},
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:'#aaa',backdropColor:'transparent'},grid:{color:'#e8ecf2'},pointLabels:{font:{size:10.5},color:'#555'}}}
+  }
+});
+
+// ── 12. Bullet chart tendencias ──
+const trends=[
+  {lbl:'Ingresos',      v24:29278, v25:39206, c:TEAL},
+  {lbl:'Utilidad Bruta',v24:9031,  v25:13409, c:GREEN},
+  {lbl:'G.Operativos',  v24:3111,  v25:5526,  c:RED},
+  {lbl:'Res. Neto',     v24:201,   v25:312,   c:TEAL},
+  {lbl:'Total Activos', v24:27776, v25:31421, c:PURPLE},
+  {lbl:'Total Pasivos', v24:21605, v25:24938, c:RED},
+  {lbl:'Efectivo',      v24:8173,  v25:9313,  c:GREEN},
+  {lbl:'KTN',           v24:5252,  v25:4214,  c:AMBER}
+];
+const MAX=Math.max(...trends.map(t=>Math.max(t.v24,t.v25)));
+const wrap=document.getElementById('trendBars');
+trends.forEach(t=>{
+  const pct=((t.v25-t.v24)/t.v24*100).toFixed(1);
+  const up=parseFloat(pct)>=0;
+  wrap.innerHTML+=`<div class="bullet-row">
+    <div class="bullet-lbl">${t.lbl}</div>
+    <div class="bullet-track">
+      <div class="bullet-bg" style="width:${(t.v24/MAX*100).toFixed(1)}%"></div>
+      <div class="bullet-fg" style="width:${(t.v25/MAX*100).toFixed(1)}%;background:${t.c}"></div>
+    </div>
+    <div class="bullet-val" style="color:${up?'#16a34a':'#dc2626'}">${up?'▲':'▼'} ${Math.abs(parseFloat(pct)).toFixed(1)}%</div>
+  </div>`;
+});
+
+// ── 13. Estructura financiamiento (endeudamiento) ──
+new Chart(document.getElementById('estruturaChart'),{
+  type:'bar',
+  data:{
+    labels:['Pas. Corriente','Pas. No Corriente','Patrimonio'],
+    datasets:[
+      {label:'2024 (%AT)', data:[72.1,5.6,22.2], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025 (%AT)', data:[73.7,5.7,20.6], backgroundColor:[RED,AMBER,GREEN], borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{font:{size:10},color:'#666',boxWidth:10}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>v+'%'},max:80}
+    }
+  }
+});
+
+// ── 14. Liquidez comparativo ──
+new Chart(document.getElementById('liquidezChart'),{
+  type:'bar',
+  data:{
+    labels:['Razón\nCorriente','Prueba\nÁcida','Liq.Inm.\n1er grado','Liq.Inm.\n2° grado','Solvencia\nFinanciera'],
+    datasets:[
+      {label:'2024', data:[1.26,1.13,0.41,0.95,1.29], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[1.18,1.00,0.40,0.88,1.26], backgroundColor:TEAL, borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(2)+'x'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9.5},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>v+'x'},min:0,max:1.5}
+    }
+  }
+});
+
+// ── 15. Cascada de márgenes (rentabilidad) ──
+// Algebraically correct: Margen bruto 34.2%, menos gastos como % de ingresos
+new Chart(document.getElementById('rentCascadaChart'),{
+  type:'bar',
+  data:{
+    labels:['Mg. Bruto','− G.Personal','− D&A','− Otros G.','+ Otros Ing.','UAII','± Financiero','± Impuesto','Mg. Neto'],
+    datasets:[{
+      data:[34.2,-22.6,-1.7,-14.1,6.6,2.36,-0.74,-0.82,0.80],
+      backgroundColor:[TEAL,RED,RED,RED,GREEN,AMBER,RED,GREEN,GREEN],
+      borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y;return' '+(v>=0?'+':'')+v.toFixed(2)+'%'}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>v+'%'}}
+    }
+  }
+});
+
+// ── 16. Rentabilidad comparativo ──
+new Chart(document.getElementById('rentChart'),{
+  type:'bar',
+  data:{
+    labels:['Mg. Bruto','Mg. EBITDA','Mg. Operativo','Mg. Neto','ROA','ROE'],
+    datasets:[
+      {label:'2024', data:[30.8,4.51,2.80,0.69,0.72,3.26], backgroundColor:GRAY, borderRadius:3},
+      {label:'2025', data:[34.2,4.06,2.36,0.80,0.99,4.81], backgroundColor:GREEN, borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(2)+'%'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9.5},color:'#888'}},
+      y:{grid:{color:'#f0f2f5'},ticks:{font:{size:10},color:'#888',callback:v=>v+'%'}}
+    }
+  }
+});
+</script>
+</body>
+</html>
